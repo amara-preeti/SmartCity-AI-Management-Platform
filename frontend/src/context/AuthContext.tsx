@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { authService } from '../services/authService';
+import { useAuthStore } from '../store/authStore';
 import type { AuthState, User } from '../types';
 
 interface AuthContextValue extends AuthState {
@@ -13,6 +14,7 @@ export const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AuthState>({
     user: null,
+    accessToken: typeof window !== 'undefined' ? localStorage.getItem('access_token') : null,
     isAuthenticated: false,
     isLoading: true,
   });
@@ -20,16 +22,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loadUser = useCallback(async () => {
     const token = localStorage.getItem('access_token');
     if (!token) {
-      setState({ user: null, isAuthenticated: false, isLoading: false });
+      setState({ user: null, accessToken: null, isAuthenticated: false, isLoading: false });
+      useAuthStore.getState().logout();
       return;
     }
     try {
       const user = await authService.getMe();
-      setState({ user, isAuthenticated: true, isLoading: false });
+      setState({ user, accessToken: token, isAuthenticated: true, isLoading: false });
+      useAuthStore.getState().setUser(user);
     } catch {
       localStorage.removeItem('access_token');
       localStorage.removeItem('refresh_token');
-      setState({ user: null, isAuthenticated: false, isLoading: false });
+      setState({ user: null, accessToken: null, isAuthenticated: false, isLoading: false });
+      useAuthStore.getState().logout();
     }
   }, []);
 
@@ -41,15 +46,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const response = await authService.login(email, password);
     localStorage.setItem('access_token', response.access_token);
     localStorage.setItem('refresh_token', response.refresh_token);
+    useAuthStore.getState().setTokens(response.access_token, response.refresh_token);
+
+    const user: User = {
+      id: response.user_id,
+      email: response.email,
+      full_name: response.full_name,
+      role: response.role as User['role'],
+      is_active: true,
+      is_verified: true,
+    };
+    useAuthStore.getState().setUser(user);
+
     setState({
-      user: {
-        id: response.user_id,
-        email: response.email,
-        full_name: response.full_name,
-        role: response.role as User['role'],
-        is_active: true,
-        is_verified: true,
-      },
+      user,
+      accessToken: response.access_token,
       isAuthenticated: true,
       isLoading: false,
     });
@@ -58,7 +69,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = () => {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
-    setState({ user: null, isAuthenticated: false, isLoading: false });
+    useAuthStore.getState().logout();
+    setState({ user: null, accessToken: null, isAuthenticated: false, isLoading: false });
   };
 
   const refreshUser = loadUser;

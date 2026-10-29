@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { incidentService } from '../../services/incidentService';
-import { complaintService } from '../../services/complaintService';
 
 const severityColor: Record<string, string> = {
   low: 'bg-green-100 text-green-700',

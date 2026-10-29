@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { complaintService } from '../../services/complaintService';
-import { analyticsService } from '../../services/analyticsService';
 
 export default function CitizenDashboard() {
   const { user } = useAuth();

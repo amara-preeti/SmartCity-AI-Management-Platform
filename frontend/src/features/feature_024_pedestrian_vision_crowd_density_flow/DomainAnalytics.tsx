@@ -22,7 +22,7 @@ export const PedestrianVisionCrowdDensityFlowAnalytics: React.FC<PedestrianVisio
       <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="text-xl font-bold text-white">Pedestrian Vision Crowd Density Flow — Performance Analytics</h2>
-          <p className="text-xs text-slate-400">Statistical distribution, trend analysis and predictive variance</p>
+          <p className="text-xs text-slate-400">Statistical distribution, trend analysis and predictive variance • {domainId} ({refreshInterval}s refresh)</p>
         </div>
         <div className="flex space-x-1 bg-slate-800 p-1 rounded-lg">
           {(['1h', '24h', '7d'] as const).map(horizon => (

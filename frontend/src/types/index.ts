@@ -7,16 +7,19 @@ export type UserRole = 'citizen' | 'admin' | 'officer' | 'emergency';
 export interface User {
   id: string;
   email: string;
-  firstName: string;
-  lastName: string;
+  full_name?: string;
+  firstName?: string;
+  lastName?: string;
   role: UserRole;
   departmentId?: string;
   departmentName?: string;
   phone?: string;
   avatar?: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
+  isActive?: boolean;
+  is_active?: boolean;
+  is_verified?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface AuthState {

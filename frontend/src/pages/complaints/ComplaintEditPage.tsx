@@ -1,7 +1,6 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 export default function ComplaintEditPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   return (
     <div className="max-w-2xl mx-auto space-y-4">
       <h1 className="text-2xl font-bold text-slate-800">Edit Complaint</h1>
