@@ -1,6 +1,6 @@
 # Lines of Code Report
 
-Generated: 2026-10-29 13:30:26
+Generated: 2026-10-29 14:48:33
 
 ## Methodology
 - Counts non-empty, non-whitespace-only lines
@@ -11,23 +11,23 @@ Generated: 2026-10-29 13:30:26
 ## Summary
 | Metric | Value |
 |--------|-------|
-| **Total LOC** | **1,250,587** |
-| Source Files | 1,063 |
+| **Total LOC** | **568,102** |
+| Source Files | 1,064 |
 | Languages | 11 |
 
 ## By Module
 | Module | LOC | % |
 |--------|-----|---|
-| Data Platform | 687,823 | 55.0% |
-| Backend (Python/FastAPI) | 517,560 | 41.4% |
-| Frontend (React/TypeScript) | 23,000 | 1.8% |
-| Tests | 16,571 | 1.3% |
-| Scripts | 1,704 | 0.1% |
-| AI Services (Python) | 1,346 | 0.1% |
+| Backend (Python/FastAPI) | 517,561 | 91.1% |
+| Frontend (React/TypeScript) | 23,000 | 4.0% |
+| Tests | 16,571 | 2.9% |
+| Data Platform | 5,323 | 0.9% |
+| Scripts | 1,718 | 0.3% |
+| AI Services (Python) | 1,346 | 0.2% |
 | Other (README.md) | 825 | 0.1% |
-| Documentation | 503 | 0.0% |
-| CI/CD | 460 | 0.0% |
-| Other (CONTRIBUTING.md) | 409 | 0.0% |
+| Documentation | 503 | 0.1% |
+| CI/CD | 460 | 0.1% |
+| Other (CONTRIBUTING.md) | 409 | 0.1% |
 | Other (docker-compose.yml) | 131 | 0.0% |
 | Infrastructure | 127 | 0.0% |
 | Shared | 39 | 0.0% |
@@ -39,13 +39,13 @@ Generated: 2026-10-29 13:30:26
 ## By Language
 | Language | LOC | % |
 |----------|-----|---|
-| Python | 537,208 | 43.0% |
-| JSON | 488,355 | 39.1% |
-| SQL | 199,606 | 16.0% |
-| TypeScript (React) | 21,897 | 1.8% |
-| Markdown | 1,881 | 0.2% |
+| Python | 537,223 | 94.6% |
+| TypeScript (React) | 21,897 | 3.9% |
+| JSON | 3,455 | 0.6% |
+| SQL | 2,006 | 0.4% |
+| Markdown | 1,881 | 0.3% |
 | TypeScript | 832 | 0.1% |
-| YAML | 574 | 0.0% |
+| YAML | 574 | 0.1% |
 | JavaScript | 112 | 0.0% |
 | CSS | 67 | 0.0% |
 | INI | 32 | 0.0% |
@@ -53,6 +53,6 @@ Generated: 2026-10-29 13:30:26
 
 ## Notes
 - This project targets 500,000+ LOC as a long-term milestone (see development-roadmap.md)
-- Current count: 1,250,587 LOC across 1,063 files
+- Current count: 568,102 LOC across 1,064 files
 - LOC will grow organically with each new feature, test, and documentation addition
 - Never inflate by padding, duplicates, or meaningless generated code
