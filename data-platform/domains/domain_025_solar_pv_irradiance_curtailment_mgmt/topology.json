@@ -1,0 +1,33 @@
+{
+  "domain_id": "025",
+  "title": "Solar PV Irradiance Curtailment Management",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-025-001",
+      "name": "Solar PV Irradiance Curtailment Management Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-025-002",
+      "name": "Solar PV Irradiance Curtailment Management Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-025-003",
+      "name": "Solar PV Irradiance Curtailment Management Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

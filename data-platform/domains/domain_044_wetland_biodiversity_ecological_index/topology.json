@@ -1,0 +1,33 @@
+{
+  "domain_id": "044",
+  "title": "Wetland Biodiversity Ecological Index",
+  "category": "Ecology",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-044-001",
+      "name": "Wetland Biodiversity Ecological Index Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-044-002",
+      "name": "Wetland Biodiversity Ecological Index Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-044-003",
+      "name": "Wetland Biodiversity Ecological Index Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

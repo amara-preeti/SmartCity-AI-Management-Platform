@@ -1,0 +1,33 @@
+{
+  "domain_id": "088",
+  "title": "Smart Manhole Cover Displacement Tilt",
+  "category": "Infrastructure",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-088-001",
+      "name": "Smart Manhole Cover Displacement Tilt Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-088-002",
+      "name": "Smart Manhole Cover Displacement Tilt Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-088-003",
+      "name": "Smart Manhole Cover Displacement Tilt Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

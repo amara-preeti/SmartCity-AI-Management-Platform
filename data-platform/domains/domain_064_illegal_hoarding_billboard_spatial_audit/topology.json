@@ -1,0 +1,33 @@
+{
+  "domain_id": "064",
+  "title": "Illegal Hoarding Billboard Spatial Audit",
+  "category": "Revenue",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-064-001",
+      "name": "Illegal Hoarding Billboard Spatial Audit Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-064-002",
+      "name": "Illegal Hoarding Billboard Spatial Audit Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-064-003",
+      "name": "Illegal Hoarding Billboard Spatial Audit Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

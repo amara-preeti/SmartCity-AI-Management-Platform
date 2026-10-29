@@ -1,0 +1,33 @@
+{
+  "domain_id": "098",
+  "title": "City Wide Bell Tower Chime Synchronizer",
+  "category": "Culture",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-098-001",
+      "name": "City Wide Bell Tower Chime Synchronizer Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-098-002",
+      "name": "City Wide Bell Tower Chime Synchronizer Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-098-003",
+      "name": "City Wide Bell Tower Chime Synchronizer Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

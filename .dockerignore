@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+*.pyc
+__pycache__
+.pytest_cache
+dist
+build
+.env
+uploads

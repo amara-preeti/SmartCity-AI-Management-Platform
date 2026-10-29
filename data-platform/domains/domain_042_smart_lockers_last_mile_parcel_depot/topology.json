@@ -1,0 +1,33 @@
+{
+  "domain_id": "042",
+  "title": "Smart Lockers Last-Mile Parcel Depot",
+  "category": "Logistics",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-042-001",
+      "name": "Smart Lockers Last-Mile Parcel Depot Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-042-002",
+      "name": "Smart Lockers Last-Mile Parcel Depot Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-042-003",
+      "name": "Smart Lockers Last-Mile Parcel Depot Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

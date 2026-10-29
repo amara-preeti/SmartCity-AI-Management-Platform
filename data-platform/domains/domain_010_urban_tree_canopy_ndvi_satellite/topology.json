@@ -1,0 +1,33 @@
+{
+  "domain_id": "010",
+  "title": "Urban Tree Canopy NDVI Satellite Monitor",
+  "category": "Environment",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-010-001",
+      "name": "Urban Tree Canopy NDVI Satellite Monitor Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-010-002",
+      "name": "Urban Tree Canopy NDVI Satellite Monitor Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-010-003",
+      "name": "Urban Tree Canopy NDVI Satellite Monitor Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

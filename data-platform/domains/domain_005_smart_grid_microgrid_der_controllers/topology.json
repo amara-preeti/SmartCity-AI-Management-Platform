@@ -1,0 +1,33 @@
+{
+  "domain_id": "005",
+  "title": "Smart Grid Microgrid DER Controllers",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-005-001",
+      "name": "Smart Grid Microgrid DER Controllers Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-005-002",
+      "name": "Smart Grid Microgrid DER Controllers Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-005-003",
+      "name": "Smart Grid Microgrid DER Controllers Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

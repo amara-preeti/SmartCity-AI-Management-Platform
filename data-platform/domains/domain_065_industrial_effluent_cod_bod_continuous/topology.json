@@ -1,0 +1,33 @@
+{
+  "domain_id": "065",
+  "title": "Industrial Effluent COD BOD Monitor",
+  "category": "Environment",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-065-001",
+      "name": "Industrial Effluent COD BOD Monitor Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-065-002",
+      "name": "Industrial Effluent COD BOD Monitor Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-065-003",
+      "name": "Industrial Effluent COD BOD Monitor Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "domain_id": "083",
+  "title": "Municipal Asbestos Abatement Tracker",
+  "category": "Health",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-083-001",
+      "name": "Municipal Asbestos Abatement Tracker Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-083-002",
+      "name": "Municipal Asbestos Abatement Tracker Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-083-003",
+      "name": "Municipal Asbestos Abatement Tracker Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

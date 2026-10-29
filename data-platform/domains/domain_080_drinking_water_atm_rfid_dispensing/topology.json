@@ -1,0 +1,33 @@
+{
+  "domain_id": "080",
+  "title": "Drinking Water ATM RFID Dispensing",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-080-001",
+      "name": "Drinking Water ATM RFID Dispensing Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-080-002",
+      "name": "Drinking Water ATM RFID Dispensing Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-080-003",
+      "name": "Drinking Water ATM RFID Dispensing Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

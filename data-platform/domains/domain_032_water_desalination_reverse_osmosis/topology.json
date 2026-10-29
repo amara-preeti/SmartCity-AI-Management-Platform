@@ -1,0 +1,33 @@
+{
+  "domain_id": "032",
+  "title": "Water Desalination Reverse Osmosis Monitor",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-032-001",
+      "name": "Water Desalination Reverse Osmosis Monitor Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-032-002",
+      "name": "Water Desalination Reverse Osmosis Monitor Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-032-003",
+      "name": "Water Desalination Reverse Osmosis Monitor Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

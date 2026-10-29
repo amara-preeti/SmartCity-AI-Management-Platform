@@ -1,0 +1,33 @@
+{
+  "domain_id": "062",
+  "title": "Public Fountain Chlorination Recirculation",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-062-001",
+      "name": "Public Fountain Chlorination Recirculation Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-062-002",
+      "name": "Public Fountain Chlorination Recirculation Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-062-003",
+      "name": "Public Fountain Chlorination Recirculation Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

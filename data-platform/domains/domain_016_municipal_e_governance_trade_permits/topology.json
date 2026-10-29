@@ -1,0 +1,33 @@
+{
+  "domain_id": "016",
+  "title": "Municipal E-Governance Trade Permits",
+  "category": "Admin",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-016-001",
+      "name": "Municipal E-Governance Trade Permits Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-016-002",
+      "name": "Municipal E-Governance Trade Permits Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-016-003",
+      "name": "Municipal E-Governance Trade Permits Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

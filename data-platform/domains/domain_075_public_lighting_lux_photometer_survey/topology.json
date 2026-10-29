@@ -1,0 +1,33 @@
+{
+  "domain_id": "075",
+  "title": "Public Lighting Lux Photometer Survey",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-075-001",
+      "name": "Public Lighting Lux Photometer Survey Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-075-002",
+      "name": "Public Lighting Lux Photometer Survey Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-075-003",
+      "name": "Public Lighting Lux Photometer Survey Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

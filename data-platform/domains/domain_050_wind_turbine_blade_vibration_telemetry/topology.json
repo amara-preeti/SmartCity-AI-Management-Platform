@@ -1,0 +1,33 @@
+{
+  "domain_id": "050",
+  "title": "Wind Turbine Blade Vibration Telemetry",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-050-001",
+      "name": "Wind Turbine Blade Vibration Telemetry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-050-002",
+      "name": "Wind Turbine Blade Vibration Telemetry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-050-003",
+      "name": "Wind Turbine Blade Vibration Telemetry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

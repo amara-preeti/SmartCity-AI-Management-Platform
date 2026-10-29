@@ -1,0 +1,33 @@
+{
+  "domain_id": "099",
+  "title": "Disaster Resilience Supply Chain Depot",
+  "category": "Emergency",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-099-001",
+      "name": "Disaster Resilience Supply Chain Depot Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-099-002",
+      "name": "Disaster Resilience Supply Chain Depot Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-099-003",
+      "name": "Disaster Resilience Supply Chain Depot Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "domain_id": "071",
+  "title": "Subway Ventilation Smoke Evacuation PLC",
+  "category": "Transport",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-071-001",
+      "name": "Subway Ventilation Smoke Evacuation PLC Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-071-002",
+      "name": "Subway Ventilation Smoke Evacuation PLC Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-071-003",
+      "name": "Subway Ventilation Smoke Evacuation PLC Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

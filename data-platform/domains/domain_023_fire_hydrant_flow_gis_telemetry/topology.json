@@ -1,0 +1,33 @@
+{
+  "domain_id": "023",
+  "title": "Fire Hydrant Flow GIS Telemetry",
+  "category": "Emergency",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-023-001",
+      "name": "Fire Hydrant Flow GIS Telemetry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-023-002",
+      "name": "Fire Hydrant Flow GIS Telemetry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-023-003",
+      "name": "Fire Hydrant Flow GIS Telemetry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

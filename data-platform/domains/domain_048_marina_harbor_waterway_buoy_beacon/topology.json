@@ -1,0 +1,33 @@
+{
+  "domain_id": "048",
+  "title": "Marina Harbor Waterway Buoy Beacon",
+  "category": "Transport",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-048-001",
+      "name": "Marina Harbor Waterway Buoy Beacon Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-048-002",
+      "name": "Marina Harbor Waterway Buoy Beacon Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-048-003",
+      "name": "Marina Harbor Waterway Buoy Beacon Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

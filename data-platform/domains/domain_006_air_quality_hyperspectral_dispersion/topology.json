@@ -1,0 +1,33 @@
+{
+  "domain_id": "006",
+  "title": "Air Quality Hyperspectral Dispersion",
+  "category": "Environment",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-006-001",
+      "name": "Air Quality Hyperspectral Dispersion Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-006-002",
+      "name": "Air Quality Hyperspectral Dispersion Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-006-003",
+      "name": "Air Quality Hyperspectral Dispersion Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

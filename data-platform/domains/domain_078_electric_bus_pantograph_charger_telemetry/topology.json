@@ -1,0 +1,33 @@
+{
+  "domain_id": "078",
+  "title": "Electric Bus Pantograph Charger Telemetry",
+  "category": "Transport",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-078-001",
+      "name": "Electric Bus Pantograph Charger Telemetry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-078-002",
+      "name": "Electric Bus Pantograph Charger Telemetry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-078-003",
+      "name": "Electric Bus Pantograph Charger Telemetry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "domain_id": "073",
+  "title": "Dead Animal Carcass Recovery Dispatch",
+  "category": "Sanitation",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-073-001",
+      "name": "Dead Animal Carcass Recovery Dispatch Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-073-002",
+      "name": "Dead Animal Carcass Recovery Dispatch Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-073-003",
+      "name": "Dead Animal Carcass Recovery Dispatch Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

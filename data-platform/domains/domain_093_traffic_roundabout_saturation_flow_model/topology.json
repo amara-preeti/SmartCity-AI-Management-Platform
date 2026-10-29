@@ -1,0 +1,33 @@
+{
+  "domain_id": "093",
+  "title": "Traffic Roundabout Saturation Flow Model",
+  "category": "Traffic",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-093-001",
+      "name": "Traffic Roundabout Saturation Flow Model Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-093-002",
+      "name": "Traffic Roundabout Saturation Flow Model Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-093-003",
+      "name": "Traffic Roundabout Saturation Flow Model Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "domain_id": "041",
+  "title": "Urban Heat Island Albedo Mitigation",
+  "category": "Environment",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-041-001",
+      "name": "Urban Heat Island Albedo Mitigation Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-041-002",
+      "name": "Urban Heat Island Albedo Mitigation Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-041-003",
+      "name": "Urban Heat Island Albedo Mitigation Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

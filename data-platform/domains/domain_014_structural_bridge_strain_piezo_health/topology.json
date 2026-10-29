@@ -1,0 +1,33 @@
+{
+  "domain_id": "014",
+  "title": "Structural Bridge Strain Piezo Health",
+  "category": "Infrastructure",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-014-001",
+      "name": "Structural Bridge Strain Piezo Health Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-014-002",
+      "name": "Structural Bridge Strain Piezo Health Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-014-003",
+      "name": "Structural Bridge Strain Piezo Health Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

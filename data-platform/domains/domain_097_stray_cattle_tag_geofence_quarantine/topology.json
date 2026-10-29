@@ -1,0 +1,33 @@
+{
+  "domain_id": "097",
+  "title": "Stray Cattle Tag Geofence Quarantine",
+  "category": "Civic",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-097-001",
+      "name": "Stray Cattle Tag Geofence Quarantine Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-097-002",
+      "name": "Stray Cattle Tag Geofence Quarantine Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-097-003",
+      "name": "Stray Cattle Tag Geofence Quarantine Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

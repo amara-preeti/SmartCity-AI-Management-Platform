@@ -1,0 +1,33 @@
+{
+  "domain_id": "095",
+  "title": "Municipal Golf Turf Evapotranspiration",
+  "category": "Civic",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-095-001",
+      "name": "Municipal Golf Turf Evapotranspiration Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-095-002",
+      "name": "Municipal Golf Turf Evapotranspiration Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-095-003",
+      "name": "Municipal Golf Turf Evapotranspiration Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

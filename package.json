@@ -1,0 +1,16 @@
+{
+  "name": "smartcity-ai-management-platform",
+  "version": "1.0.0",
+  "description": "SmartCity AI Management Platform - Enterprise Smart City Orchestrator",
+  "main": "main.py",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "python main.py",
+    "build": "cd frontend && npm run build",
+    "test": "npm test --prefix frontend && pytest"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

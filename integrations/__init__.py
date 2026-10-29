@@ -1,0 +1,1 @@
+"""SmartCity external integrations package."""

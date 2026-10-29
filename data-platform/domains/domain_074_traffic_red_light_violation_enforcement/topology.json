@@ -1,0 +1,33 @@
+{
+  "domain_id": "074",
+  "title": "Traffic Red Light Violation Enforcement",
+  "category": "Traffic",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-074-001",
+      "name": "Traffic Red Light Violation Enforcement Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-074-002",
+      "name": "Traffic Red Light Violation Enforcement Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-074-003",
+      "name": "Traffic Red Light Violation Enforcement Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

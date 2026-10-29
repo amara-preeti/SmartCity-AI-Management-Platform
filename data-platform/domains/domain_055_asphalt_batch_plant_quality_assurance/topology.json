@@ -1,0 +1,33 @@
+{
+  "domain_id": "055",
+  "title": "Asphalt Batch Plant Quality Assurance",
+  "category": "Infrastructure",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-055-001",
+      "name": "Asphalt Batch Plant Quality Assurance Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-055-002",
+      "name": "Asphalt Batch Plant Quality Assurance Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-055-003",
+      "name": "Asphalt Batch Plant Quality Assurance Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

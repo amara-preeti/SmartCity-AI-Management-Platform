@@ -1,0 +1,33 @@
+{
+  "domain_id": "063",
+  "title": "Indoor Air Quality Schools CO2 Monitor",
+  "category": "Health",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-063-001",
+      "name": "Indoor Air Quality Schools CO2 Monitor Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-063-002",
+      "name": "Indoor Air Quality Schools CO2 Monitor Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-063-003",
+      "name": "Indoor Air Quality Schools CO2 Monitor Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

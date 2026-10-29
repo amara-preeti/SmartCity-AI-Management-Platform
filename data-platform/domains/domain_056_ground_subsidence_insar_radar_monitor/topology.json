@@ -1,0 +1,33 @@
+{
+  "domain_id": "056",
+  "title": "Ground Subsidence InSAR Radar Monitor",
+  "category": "Geology",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-056-001",
+      "name": "Ground Subsidence InSAR Radar Monitor Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-056-002",
+      "name": "Ground Subsidence InSAR Radar Monitor Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-056-003",
+      "name": "Ground Subsidence InSAR Radar Monitor Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

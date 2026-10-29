@@ -1,0 +1,33 @@
+{
+  "domain_id": "076",
+  "title": "Drain Silt Depth Ultrasonic Monitoring",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-076-001",
+      "name": "Drain Silt Depth Ultrasonic Monitoring Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-076-002",
+      "name": "Drain Silt Depth Ultrasonic Monitoring Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-076-003",
+      "name": "Drain Silt Depth Ultrasonic Monitoring Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

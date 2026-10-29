@@ -1,0 +1,33 @@
+{
+  "domain_id": "004",
+  "title": "Water Hydraulic Pressure Transients",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-004-001",
+      "name": "Water Hydraulic Pressure Transients Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-004-002",
+      "name": "Water Hydraulic Pressure Transients Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-004-003",
+      "name": "Water Hydraulic Pressure Transients Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "domain_id": "089",
+  "title": "District Steam Condensate Return SCADA",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-089-001",
+      "name": "District Steam Condensate Return SCADA Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-089-002",
+      "name": "District Steam Condensate Return SCADA Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-089-003",
+      "name": "District Steam Condensate Return SCADA Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

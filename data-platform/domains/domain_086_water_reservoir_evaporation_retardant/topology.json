@@ -1,0 +1,33 @@
+{
+  "domain_id": "086",
+  "title": "Water Reservoir Evaporation Retardant",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-086-001",
+      "name": "Water Reservoir Evaporation Retardant Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-086-002",
+      "name": "Water Reservoir Evaporation Retardant Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-086-003",
+      "name": "Water Reservoir Evaporation Retardant Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

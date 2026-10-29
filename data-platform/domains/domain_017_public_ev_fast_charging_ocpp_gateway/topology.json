@@ -1,0 +1,33 @@
+{
+  "domain_id": "017",
+  "title": "Public EV Fast Charging OCPP Gateway",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-017-001",
+      "name": "Public EV Fast Charging OCPP Gateway Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-017-002",
+      "name": "Public EV Fast Charging OCPP Gateway Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-017-003",
+      "name": "Public EV Fast Charging OCPP Gateway Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

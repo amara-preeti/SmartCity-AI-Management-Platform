@@ -1,0 +1,33 @@
+{
+  "domain_id": "021",
+  "title": "Pavement Laser Crack Profilometer",
+  "category": "Infrastructure",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-021-001",
+      "name": "Pavement Laser Crack Profilometer Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-021-002",
+      "name": "Pavement Laser Crack Profilometer Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-021-003",
+      "name": "Pavement Laser Crack Profilometer Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

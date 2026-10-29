@@ -1,0 +1,33 @@
+{
+  "domain_id": "049",
+  "title": "Construction Demolition Debris Audit",
+  "category": "Waste",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-049-001",
+      "name": "Construction Demolition Debris Audit Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-049-002",
+      "name": "Construction Demolition Debris Audit Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-049-003",
+      "name": "Construction Demolition Debris Audit Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

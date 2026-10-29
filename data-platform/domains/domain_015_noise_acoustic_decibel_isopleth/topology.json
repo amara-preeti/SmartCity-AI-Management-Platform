@@ -1,0 +1,33 @@
+{
+  "domain_id": "015",
+  "title": "Noise Acoustic Decibel Isopleth Mapper",
+  "category": "Environment",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-015-001",
+      "name": "Noise Acoustic Decibel Isopleth Mapper Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-015-002",
+      "name": "Noise Acoustic Decibel Isopleth Mapper Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-015-003",
+      "name": "Noise Acoustic Decibel Isopleth Mapper Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

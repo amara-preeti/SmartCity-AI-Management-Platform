@@ -1,0 +1,33 @@
+{
+  "domain_id": "092",
+  "title": "Water Pipeline Cathodic Protection Sensor",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-092-001",
+      "name": "Water Pipeline Cathodic Protection Sensor Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-092-002",
+      "name": "Water Pipeline Cathodic Protection Sensor Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-092-003",
+      "name": "Water Pipeline Cathodic Protection Sensor Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

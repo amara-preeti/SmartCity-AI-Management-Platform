@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartcity-backend
+  labels:
+    app: smartcity-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartcity-backend
+  template:
+    metadata:
+      labels:
+        app: smartcity-backend
+    spec:
+      containers:
+      - name: backend
+        image: smartcity/backend:latest
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: smartcity-config
+        - secretRef:
+            name: smartcity-secrets
+        resources:
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartcity-backend-service
+spec:
+  selector:
+    app: smartcity-backend
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartcity-ai-services
+  labels:
+    app: smartcity-ai-services
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartcity-ai-services
+  template:
+    metadata:
+      labels:
+        app: smartcity-ai-services
+    spec:
+      containers:
+      - name: ai-services
+        image: smartcity/ai-services:latest
+        ports:
+        - containerPort: 8001
+        resources:
+          limits:
+            cpu: "2000m"
+            memory: "2Gi"
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartcity-ai-service
+spec:
+  selector:
+    app: smartcity-ai-services
+  ports:
+  - protocol: TCP
+    port: 8001
+    targetPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartcity-frontend
+  labels:
+    app: smartcity-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartcity-frontend
+  template:
+    metadata:
+      labels:
+        app: smartcity-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: smartcity/frontend:latest
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartcity-frontend-service
+spec:
+  selector:
+    app: smartcity-frontend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

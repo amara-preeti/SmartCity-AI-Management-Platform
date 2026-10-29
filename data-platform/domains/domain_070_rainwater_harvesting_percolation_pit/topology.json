@@ -1,0 +1,33 @@
+{
+  "domain_id": "070",
+  "title": "Rainwater Harvesting Percolation Pit Audit",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-070-001",
+      "name": "Rainwater Harvesting Percolation Pit Audit Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-070-002",
+      "name": "Rainwater Harvesting Percolation Pit Audit Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-070-003",
+      "name": "Rainwater Harvesting Percolation Pit Audit Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

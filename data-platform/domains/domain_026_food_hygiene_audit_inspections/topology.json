@@ -1,0 +1,33 @@
+{
+  "domain_id": "026",
+  "title": "Commercial Food Hygiene Audit Tracker",
+  "category": "Health",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-026-001",
+      "name": "Commercial Food Hygiene Audit Tracker Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-026-002",
+      "name": "Commercial Food Hygiene Audit Tracker Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-026-003",
+      "name": "Commercial Food Hygiene Audit Tracker Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

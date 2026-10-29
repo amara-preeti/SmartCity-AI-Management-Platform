@@ -1,0 +1,267 @@
+"""Complaint management routes — full CRUD + comments + status updates."""
+from __future__ import annotations
+
+import random
+import string
+from typing import List, Optional
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, Field
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from app.core.database import get_db
+from app.core.deps import get_current_user, require_officer
+from app.models.complaint import Complaint, ComplaintComment
+from app.models.user import User
+
+router = APIRouter()
+
+
+# ─── Schemas ──────────────────────────────────────────────────────────────────
+
+class ComplaintCreate(BaseModel):
+    title: str = Field(..., min_length=5, max_length=300)
+    description: str = Field(..., min_length=10)
+    category: str
+    priority: str = "medium"
+    address: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    ward: Optional[str] = None
+
+
+class ComplaintUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    status: Optional[str] = None
+    priority: Optional[str] = None
+    assigned_officer_id: Optional[str] = None
+    department_id: Optional[str] = None
+
+
+class CommentCreate(BaseModel):
+    content: str = Field(..., min_length=1)
+    is_internal: bool = False
+
+
+class RatingCreate(BaseModel):
+    rating: int = Field(..., ge=1, le=5)
+    rating_comment: Optional[str] = None
+
+
+def _generate_reference() -> str:
+    """Generate a unique complaint reference number like CMP-2024-XXXXX."""
+    suffix = "".join(random.choices(string.ascii_uppercase + string.digits, k=5))
+    import datetime
+    return f"CMP-{datetime.date.today().year}-{suffix}"
+
+
+def _serialize_complaint(c: Complaint) -> dict:
+    return {
+        "id": str(c.id),
+        "reference_number": c.reference_number,
+        "title": c.title,
+        "description": c.description,
+        "category": c.category,
+        "status": c.status,
+        "priority": c.priority,
+        "address": c.address,
+        "latitude": c.latitude,
+        "longitude": c.longitude,
+        "ward": c.ward,
+        "rating": c.rating,
+        "citizen_id": str(c.citizen_id),
+        "assigned_officer_id": str(c.assigned_officer_id) if c.assigned_officer_id else None,
+        "department_id": str(c.department_id) if c.department_id else None,
+        "created_at": c.created_at.isoformat() if c.created_at else None,
+        "updated_at": c.updated_at.isoformat() if c.updated_at else None,
+    }
+
+
+# ─── Endpoints ────────────────────────────────────────────────────────────────
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+async def create_complaint(
+    payload: ComplaintCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Submit a new citizen complaint / service request."""
+    complaint = Complaint(
+        reference_number=_generate_reference(),
+        title=payload.title,
+        description=payload.description,
+        category=payload.category,
+        priority=payload.priority,
+        address=payload.address,
+        latitude=payload.latitude,
+        longitude=payload.longitude,
+        ward=payload.ward,
+        citizen_id=current_user.id,
+        status="submitted",
+    )
+    db.add(complaint)
+    await db.commit()
+    await db.refresh(complaint)
+    return _serialize_complaint(complaint)
+
+
+@router.get("")
+async def list_complaints(
+    status: Optional[str] = Query(None),
+    category: Optional[str] = Query(None),
+    priority: Optional[str] = Query(None),
+    search: Optional[str] = Query(None),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """List complaints with filtering, search, and pagination."""
+    query = select(Complaint)
+
+    # Citizens only see their own complaints
+    if current_user.role == "citizen":
+        query = query.where(Complaint.citizen_id == current_user.id)
+    # Officers see their department's complaints
+    elif current_user.role == "officer" and current_user.department_id:
+        query = query.where(Complaint.department_id == current_user.department_id)
+
+    if status:
+        query = query.where(Complaint.status == status)
+    if category:
+        query = query.where(Complaint.category == category)
+    if priority:
+        query = query.where(Complaint.priority == priority)
+    if search:
+        query = query.where(
+            Complaint.title.ilike(f"%{search}%") | Complaint.description.ilike(f"%{search}%")
+        )
+
+    total_result = await db.execute(select(func.count()).select_from(query.subquery()))
+    total = total_result.scalar_one()
+
+    query = query.order_by(Complaint.created_at.desc())
+    query = query.offset((page - 1) * page_size).limit(page_size)
+    result = await db.execute(query)
+    complaints = result.scalars().all()
+
+    return {
+        "items": [_serialize_complaint(c) for c in complaints],
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "pages": (total + page_size - 1) // page_size,
+    }
+
+
+@router.get("/{complaint_id}")
+async def get_complaint(
+    complaint_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Get a single complaint by ID with comments."""
+    result = await db.execute(
+        select(Complaint)
+        .where(Complaint.id == complaint_id)
+        .options(selectinload(Complaint.comments))
+    )
+    complaint = result.scalar_one_or_none()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+
+    # Access control
+    if current_user.role == "citizen" and complaint.citizen_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Access denied")
+
+    data = _serialize_complaint(complaint)
+    data["comments"] = [
+        {
+            "id": str(c.id),
+            "content": c.content,
+            "is_internal": c.is_internal,
+            "user_id": str(c.user_id),
+            "status_changed_to": c.status_changed_to,
+            "created_at": c.created_at.isoformat() if c.created_at else None,
+        }
+        for c in complaint.comments
+        if not c.is_internal or current_user.role != "citizen"
+    ]
+    return data
+
+
+@router.patch("/{complaint_id}")
+async def update_complaint(
+    complaint_id: UUID,
+    payload: ComplaintUpdate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Update complaint fields. Citizens can edit their own; officers can update status."""
+    result = await db.execute(select(Complaint).where(Complaint.id == complaint_id))
+    complaint = result.scalar_one_or_none()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+
+    if current_user.role == "citizen" and complaint.citizen_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Access denied")
+
+    update_data = payload.model_dump(exclude_none=True)
+    for field, value in update_data.items():
+        setattr(complaint, field, value)
+
+    await db.commit()
+    await db.refresh(complaint)
+    return _serialize_complaint(complaint)
+
+
+@router.post("/{complaint_id}/comments", status_code=201)
+async def add_comment(
+    complaint_id: UUID,
+    payload: CommentCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Add a comment to a complaint."""
+    result = await db.execute(select(Complaint).where(Complaint.id == complaint_id))
+    complaint = result.scalar_one_or_none()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+
+    comment = ComplaintComment(
+        complaint_id=complaint_id,
+        user_id=current_user.id,
+        content=payload.content,
+        is_internal=payload.is_internal and current_user.role != "citizen",
+    )
+    db.add(comment)
+    await db.commit()
+    await db.refresh(comment)
+    return {"id": str(comment.id), "content": comment.content, "created_at": comment.created_at.isoformat()}
+
+
+@router.post("/{complaint_id}/rate")
+async def rate_complaint(
+    complaint_id: UUID,
+    payload: RatingCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Rate a resolved complaint (citizens only)."""
+    result = await db.execute(select(Complaint).where(Complaint.id == complaint_id))
+    complaint = result.scalar_one_or_none()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+    if complaint.citizen_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Can only rate your own complaints")
+    if complaint.status not in ("resolved", "closed"):
+        raise HTTPException(status_code=400, detail="Can only rate resolved complaints")
+
+    complaint.rating = payload.rating
+    complaint.rating_comment = payload.rating_comment
+    await db.commit()
+    return {"message": "Rating submitted", "rating": payload.rating}

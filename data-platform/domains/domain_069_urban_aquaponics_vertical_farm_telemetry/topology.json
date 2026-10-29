@@ -1,0 +1,33 @@
+{
+  "domain_id": "069",
+  "title": "Urban Aquaponics Vertical Farm Telemetry",
+  "category": "Agriculture",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-069-001",
+      "name": "Urban Aquaponics Vertical Farm Telemetry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-069-002",
+      "name": "Urban Aquaponics Vertical Farm Telemetry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-069-003",
+      "name": "Urban Aquaponics Vertical Farm Telemetry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

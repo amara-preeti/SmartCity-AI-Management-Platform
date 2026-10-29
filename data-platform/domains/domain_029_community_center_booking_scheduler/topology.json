@@ -1,0 +1,33 @@
+{
+  "domain_id": "029",
+  "title": "Community Center Resource Scheduler",
+  "category": "Civic",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-029-001",
+      "name": "Community Center Resource Scheduler Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-029-002",
+      "name": "Community Center Resource Scheduler Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-029-003",
+      "name": "Community Center Resource Scheduler Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

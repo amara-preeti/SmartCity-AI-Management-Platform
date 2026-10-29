@@ -1,0 +1,33 @@
+{
+  "domain_id": "019",
+  "title": "Disaster Early Warning Siren Matrix",
+  "category": "Emergency",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-019-001",
+      "name": "Disaster Early Warning Siren Matrix Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-019-002",
+      "name": "Disaster Early Warning Siren Matrix Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-019-003",
+      "name": "Disaster Early Warning Siren Matrix Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

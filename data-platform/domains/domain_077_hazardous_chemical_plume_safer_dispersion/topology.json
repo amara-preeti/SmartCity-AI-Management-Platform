@@ -1,0 +1,33 @@
+{
+  "domain_id": "077",
+  "title": "Hazardous Chemical Plume SAFER Dispersion",
+  "category": "Emergency",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-077-001",
+      "name": "Hazardous Chemical Plume SAFER Dispersion Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-077-002",
+      "name": "Hazardous Chemical Plume SAFER Dispersion Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-077-003",
+      "name": "Hazardous Chemical Plume SAFER Dispersion Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

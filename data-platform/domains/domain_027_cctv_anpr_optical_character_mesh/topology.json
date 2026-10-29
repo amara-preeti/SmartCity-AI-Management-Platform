@@ -1,0 +1,33 @@
+{
+  "domain_id": "027",
+  "title": "CCTV ANPR Optical Character Mesh",
+  "category": "Security",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-027-001",
+      "name": "CCTV ANPR Optical Character Mesh Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-027-002",
+      "name": "CCTV ANPR Optical Character Mesh Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-027-003",
+      "name": "CCTV ANPR Optical Character Mesh Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

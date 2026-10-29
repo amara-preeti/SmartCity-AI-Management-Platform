@@ -1,0 +1,33 @@
+{
+  "domain_id": "039",
+  "title": "Potable Water Fluoride Dosing Controller",
+  "category": "Water",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-039-001",
+      "name": "Potable Water Fluoride Dosing Controller Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-039-002",
+      "name": "Potable Water Fluoride Dosing Controller Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-039-003",
+      "name": "Potable Water Fluoride Dosing Controller Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

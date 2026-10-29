@@ -1,0 +1,33 @@
+{
+  "domain_id": "040",
+  "title": "Substation SCADA IEC61850 Telemetry",
+  "category": "Energy",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-040-001",
+      "name": "Substation SCADA IEC61850 Telemetry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-040-002",
+      "name": "Substation SCADA IEC61850 Telemetry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-040-003",
+      "name": "Substation SCADA IEC61850 Telemetry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

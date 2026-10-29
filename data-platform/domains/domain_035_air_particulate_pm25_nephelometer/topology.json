@@ -1,0 +1,33 @@
+{
+  "domain_id": "035",
+  "title": "Air Particulate PM2.5 Nephelometer Stream",
+  "category": "Environment",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-035-001",
+      "name": "Air Particulate PM2.5 Nephelometer Stream Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-035-002",
+      "name": "Air Particulate PM2.5 Nephelometer Stream Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-035-003",
+      "name": "Air Particulate PM2.5 Nephelometer Stream Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

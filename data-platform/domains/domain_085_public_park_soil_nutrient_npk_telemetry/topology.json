@@ -1,0 +1,33 @@
+{
+  "domain_id": "085",
+  "title": "Public Park Soil Nutrient NPK Telemetry",
+  "category": "Ecology",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-085-001",
+      "name": "Public Park Soil Nutrient NPK Telemetry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-085-002",
+      "name": "Public Park Soil Nutrient NPK Telemetry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-085-003",
+      "name": "Public Park Soil Nutrient NPK Telemetry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "domain_id": "030",
+  "title": "Public Library RFID Asset Circulation",
+  "category": "Culture",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-030-001",
+      "name": "Public Library RFID Asset Circulation Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-030-002",
+      "name": "Public Library RFID Asset Circulation Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-030-003",
+      "name": "Public Library RFID Asset Circulation Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}

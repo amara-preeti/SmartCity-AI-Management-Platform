@@ -1,0 +1,33 @@
+{
+  "domain_id": "038",
+  "title": "Municipal Cemetery Interment Registry",
+  "category": "Civic",
+  "topology_type": "spatial_mesh",
+  "wards": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nodes": [
+    {
+      "id": "ND-038-001",
+      "name": "Municipal Cemetery Interment Registry Node 1",
+      "status": "ONLINE",
+      "baseline": 50.45
+    },
+    {
+      "id": "ND-038-002",
+      "name": "Municipal Cemetery Interment Registry Node 2",
+      "status": "ONLINE",
+      "baseline": 50.9
+    },
+    {
+      "id": "ND-038-003",
+      "name": "Municipal Cemetery Interment Registry Node 3",
+      "status": "ONLINE",
+      "baseline": 51.35
+    }
+  ]
+}
