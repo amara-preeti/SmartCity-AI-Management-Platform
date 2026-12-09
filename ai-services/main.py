@@ -9,9 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
+import os
 import logging
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import uvicorn
 
 from inference.prediction_service import PredictionService
@@ -39,10 +40,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=(_allowed_origins := [o.strip() for o in os.getenv("AI_CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",") if o.strip()]),
+    allow_credentials="*" not in _allowed_origins,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 # Lazy-initialised prediction service (loaded on first request)
@@ -164,7 +165,7 @@ async def health_check():
     svc = get_prediction_service()
     return HealthResponse(
         status="healthy",
-        timestamp=datetime.utcnow().isoformat(),
+        timestamp=datetime.now(timezone.utc).isoformat(),
         models_loaded=svc.loaded_models(),
         uptime_seconds=round(time.time() - _start_time, 2),
     )
@@ -195,7 +196,7 @@ async def predict_traffic(req: TrafficForecastRequest):
             location_id=req.location_id,
             predictions=predictions,
             model_version="v1.0",
-            generated_at=datetime.utcnow().isoformat(),
+            generated_at=datetime.now(timezone.utc).isoformat(),
         )
     except Exception as exc:
         logger.exception("Traffic forecast error")
@@ -377,7 +378,7 @@ async def dashboard_summary():
         "pending_complaints": 12,
         "waste_bins_critical": 8,
         "ai_models_active": len(svc.loaded_models()),
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
     }
 
 
