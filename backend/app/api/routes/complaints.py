@@ -6,7 +6,7 @@ import string
 from typing import List, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,7 +14,8 @@ from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
 from app.core.deps import get_current_user, require_officer
-from app.models.complaint import Complaint, ComplaintComment
+from app.models.complaint import Complaint, ComplaintAttachment, ComplaintComment
+from app.utils.uploads import validate_upload
 from app.models.user import User
 from app.services.ai_client import AIClient
 from app.services.notification_service import notify_user
@@ -316,3 +317,62 @@ async def rate_complaint(
     complaint.rating_comment = payload.rating_comment
     await db.commit()
     return {"message": "Rating submitted", "rating": payload.rating}
+
+
+@router.get("/{complaint_id}/attachments")
+async def list_attachments(
+    complaint_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """List attachments for a complaint (enforcing citizen ownership)."""
+    comp_res = await db.execute(select(Complaint).where(Complaint.id == complaint_id))
+    complaint = comp_res.scalar_one_or_none()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+    if current_user.role == "citizen" and complaint.citizen_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Access denied")
+
+    atts = (
+        await db.execute(select(ComplaintAttachment).where(ComplaintAttachment.complaint_id == complaint_id))
+    ).scalars().all()
+    return [
+        {
+            "id": str(a.id),
+            "file_name": a.file_name,
+            "file_size": a.file_size,
+            "mime_type": a.mime_type,
+        }
+        for a in atts
+    ]
+
+
+@router.post("/{complaint_id}/attachments", status_code=201)
+async def upload_attachment(
+    complaint_id: UUID,
+    file: UploadFile = File(...),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Upload a validated attachment for a complaint."""
+    comp_res = await db.execute(select(Complaint).where(Complaint.id == complaint_id))
+    complaint = comp_res.scalar_one_or_none()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+    if current_user.role == "citizen" and complaint.citizen_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Access denied")
+
+    content = await file.read()
+    storage_name, clean_name = validate_upload(file.filename or "attachment", content)
+    attachment = ComplaintAttachment(
+        complaint_id=complaint_id,
+        file_name=clean_name,
+        file_path=f"uploads/{storage_name}",
+        file_size=len(content),
+        mime_type=file.content_type or "application/octet-stream",
+        uploaded_by=current_user.id,
+    )
+    db.add(attachment)
+    await db.commit()
+    await db.refresh(attachment)
+    return {"id": str(attachment.id), "file_name": attachment.file_name, "file_size": attachment.file_size}
