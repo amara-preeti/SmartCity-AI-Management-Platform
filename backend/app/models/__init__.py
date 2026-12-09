@@ -11,6 +11,7 @@ from app.models.infrastructure import (
     Incident, IncidentUpdate,
     Notification,
     AuditLog,
+    AIModelMetadata,
 )
 
 __all__ = [
@@ -25,4 +26,5 @@ __all__ = [
     "Incident", "IncidentUpdate",
     "Notification",
     "AuditLog",
+    "AIModelMetadata",
 ]

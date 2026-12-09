@@ -224,3 +224,17 @@ class AuditLog(Base):
     ip_address: Mapped[Optional[str]] = mapped_column(String(45), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     user: Mapped[Optional["User"]] = relationship("User", back_populates="audit_logs")
+
+
+class AIModelMetadata(Base):
+    """Registry metadata for trained AI/ML models."""
+
+    __tablename__ = "ai_model_metadata"
+    __table_args__ = (Index("ix_ai_model_name_version", "model_name", "version", unique=True),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    model_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    version: Mapped[str] = mapped_column(String(30), nullable=False)
+    metrics: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
+    trained_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
