@@ -223,9 +223,25 @@ async def update_complaint(
                 detail="Citizens may only update complaint title or description",
             )
 
-    allowed_statuses = {"submitted", "acknowledged", "in_progress", "resolved", "closed", "rejected"}
-    if "status" in update_data and update_data["status"] not in allowed_statuses:
-        raise HTTPException(status_code=422, detail="Invalid complaint status")
+    valid_transitions = {
+        "submitted": {"acknowledged", "in_progress", "rejected"},
+        "acknowledged": {"in_progress", "resolved", "rejected"},
+        "in_progress": {"resolved", "rejected"},
+        "resolved": {"closed"},
+        "closed": set(),
+        "rejected": set(),
+    }
+    if "status" in update_data:
+        new_status = update_data["status"]
+        if new_status not in valid_transitions:
+            raise HTTPException(status_code=422, detail="Invalid complaint status")
+        if new_status != complaint.status and current_user.role not in {"admin", "super_admin"}:
+            allowed_next = valid_transitions.get(complaint.status, set())
+            if new_status not in allowed_next:
+                raise HTTPException(
+                    status_code=409,
+                    detail=f"Cannot transition complaint from '{complaint.status}' to '{new_status}'",
+                )
 
     for field, value in update_data.items():
         setattr(complaint, field, value)
