@@ -16,6 +16,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user, require_officer
 from app.models.complaint import Complaint, ComplaintComment
 from app.models.user import User
+from app.utils.sql import escape_like
 
 router = APIRouter()
 
@@ -137,8 +138,10 @@ async def list_complaints(
     if priority:
         query = query.where(Complaint.priority == priority)
     if search:
+        safe_search = escape_like(search)
         query = query.where(
-            Complaint.title.ilike(f"%{search}%") | Complaint.description.ilike(f"%{search}%")
+            Complaint.title.ilike(f"%{safe_search}%", escape="\\")
+            | Complaint.description.ilike(f"%{safe_search}%", escape="\\")
         )
 
     total_result = await db.execute(select(func.count()).select_from(query.subquery()))

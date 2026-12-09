@@ -13,6 +13,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user, require_admin
 from app.core.security import get_password_hash
 from app.models.user import User, Department
+from app.utils.sql import escape_like
 
 router = APIRouter()
 
@@ -67,7 +68,11 @@ async def list_users(
     if is_active is not None:
         query = query.where(User.is_active == is_active)
     if search:
-        query = query.where(User.email.ilike(f"%{search}%") | User.full_name.ilike(f"%{search}%"))
+        safe_search = escape_like(search)
+        query = query.where(
+            User.email.ilike(f"%{safe_search}%", escape="\\")
+            | User.full_name.ilike(f"%{safe_search}%", escape="\\")
+        )
 
     total = (await db.execute(select(func.count()).select_from(query.subquery()))).scalar_one()
     query = query.order_by(User.created_at.desc()).offset((page - 1) * page_size).limit(page_size)
