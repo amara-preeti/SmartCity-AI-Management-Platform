@@ -522,6 +522,23 @@ async def list_notifications(
     }
 
 
+@notifications_router.get("/unread-count")
+async def get_unread_notification_count(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Return unread notification count for header badge polling."""
+    unread = (
+        await db.execute(
+            select(func.count(Notification.id)).where(
+                Notification.user_id == current_user.id,
+                Notification.is_read == False,
+            )
+        )
+    ).scalar_one()
+    return {"unread_count": unread}
+
+
 @notifications_router.patch("/{notification_id}/read", status_code=204)
 async def mark_read(notification_id: UUID, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
     result = await db.execute(select(Notification).where(Notification.id == notification_id, Notification.user_id == current_user.id))
