@@ -16,6 +16,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user, require_officer
 from app.models.complaint import Complaint, ComplaintComment
 from app.models.user import User
+from app.services.ai_client import AIClient
 from app.utils.sql import escape_like
 
 router = APIRouter()
@@ -74,6 +75,8 @@ def _serialize_complaint(c: Complaint) -> dict:
         "latitude": c.latitude,
         "longitude": c.longitude,
         "ward": c.ward,
+        "ai_suggested_category": getattr(c, "ai_suggested_category", None),
+        "ai_confidence": getattr(c, "ai_confidence", None),
         "rating": c.rating,
         "citizen_id": str(c.citizen_id),
         "assigned_officer_id": str(c.assigned_officer_id) if c.assigned_officer_id else None,
@@ -92,6 +95,7 @@ async def create_complaint(
     current_user: User = Depends(get_current_user),
 ):
     """Submit a new citizen complaint / service request."""
+    ai_res = await AIClient().classify_complaint(f"{payload.title}. {payload.description}")
     complaint = Complaint(
         reference_number=_generate_reference(),
         title=payload.title,
@@ -102,6 +106,8 @@ async def create_complaint(
         latitude=payload.latitude,
         longitude=payload.longitude,
         ward=payload.ward,
+        ai_suggested_category=ai_res.get("category") if ai_res else None,
+        ai_confidence=ai_res.get("confidence") if ai_res else None,
         citizen_id=current_user.id,
         status="submitted",
     )
