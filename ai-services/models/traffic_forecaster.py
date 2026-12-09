@@ -238,8 +238,8 @@ class TrafficForecaster:
         )
 
         self._scaler = StandardScaler()
-        X_train_sc = self._scaler.fit_transform(X_train)
-        X_test_sc = self._scaler.transform(X_test)
+        X_train_sc = self._scaler.fit_transform(X_train.to_numpy())
+        X_test_sc = self._scaler.transform(X_test.to_numpy())
 
         self._model = RandomForestRegressor(
             n_estimators=self.n_estimators,
@@ -252,7 +252,7 @@ class TrafficForecaster:
 
         # Cross-validation
         cv_scores = cross_val_score(
-            self._model, self._scaler.transform(X), y,
+            self._model, self._scaler.transform(X.to_numpy()), y,
             scoring="neg_mean_absolute_error", cv=5, n_jobs=-1
         )
         cv_mae = -cv_scores
