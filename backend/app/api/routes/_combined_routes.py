@@ -488,4 +488,40 @@ async def get_report_summary(
             "by_status": {row[0]: row[1] for row in status_counts},
             "by_category": {row[0]: row[1] for row in category_counts},
         }
-    return {"report_type": report_type, "message": "Report type not yet implemented"}
+    if report_type == "traffic":
+        from app.models.traffic import TrafficObservation, TrafficIncident
+        level_counts = (
+            await db.execute(
+                select(TrafficObservation.congestion_level, func.count(TrafficObservation.id))
+                .group_by(TrafficObservation.congestion_level)
+            )
+        ).all()
+        incident_counts = (
+            await db.execute(
+                select(TrafficIncident.severity, func.count(TrafficIncident.id))
+                .group_by(TrafficIncident.severity)
+            )
+        ).all()
+        return {
+            "report_type": "traffic",
+            "by_congestion_level": {row[0]: row[1] for row in level_counts},
+            "incidents_by_severity": {row[0]: row[1] for row in incident_counts},
+        }
+    if report_type == "waste":
+        from app.models.waste import WasteBin
+        zone_counts = (
+            await db.execute(
+                select(WasteBin.zone, func.count(WasteBin.id)).group_by(WasteBin.zone)
+            )
+        ).all()
+        urgent_bins = (
+            await db.execute(
+                select(func.count(WasteBin.id)).where(WasteBin.fill_level_percent >= 80)
+            )
+        ).scalar_one()
+        return {
+            "report_type": "waste",
+            "by_zone": {(row[0] or "unassigned"): row[1] for row in zone_counts},
+            "bins_needing_collection": urgent_bins,
+        }
+    raise HTTPException(status_code=400, detail=f"Unsupported report_type: {report_type}")
