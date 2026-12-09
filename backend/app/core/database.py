@@ -1,7 +1,8 @@
 """Database engine and session configuration (async SQLAlchemy 2.0)."""
 from __future__ import annotations
 
-from typing import AsyncGenerator
+from datetime import datetime, timezone
+from typing import AsyncGenerator, Optional
 
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -12,6 +13,21 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import DateTime, func
 
 from app.core.config import settings
+
+
+class SoftDeleteMixin:
+    """Reusable soft-delete support with deleted_at timestamp."""
+
+    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True, index=True
+    )
+
+    def soft_delete(self) -> None:
+        self.deleted_at = datetime.now(timezone.utc)
+
+    @property
+    def is_deleted(self) -> bool:
+        return self.deleted_at is not None
 
 
 class Base(DeclarativeBase):
