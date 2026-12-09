@@ -14,6 +14,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user, require_officer
 from app.models.traffic import TrafficObservation, TrafficIncident, TrafficAlert
 from app.models.user import User
+from app.utils.sql import escape_like
 
 router = APIRouter()
 
@@ -50,7 +51,8 @@ async def list_observations(
 ):
     query = select(TrafficObservation).order_by(TrafficObservation.recorded_at.desc())
     if location:
-        query = query.where(TrafficObservation.location_name.ilike(f"%{location}%"))
+        safe_loc = escape_like(location)
+        query = query.where(TrafficObservation.location_name.ilike(f"%{safe_loc}%", escape="\\"))
     if congestion_level:
         query = query.where(TrafficObservation.congestion_level == congestion_level)
 
