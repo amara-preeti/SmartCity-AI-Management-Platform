@@ -75,8 +75,15 @@ async def list_bins(
     return {"items": [_serialize_bin(b) for b in bins], "total": total}
 
 
+class CollectionNotesPayload(BaseModel):
+    notes: Optional[str] = Field(None, max_length=500)
+
+
 @router.post("/bins", status_code=201)
 async def create_bin(payload: WasteBinCreate, db: AsyncSession = Depends(get_db), _=Depends(require_officer)):
+    existing = await db.execute(select(WasteBin).where(WasteBin.bin_code == payload.bin_code))
+    if existing.scalar_one_or_none():
+        raise HTTPException(status_code=409, detail="Bin code already exists")
     bin_obj = WasteBin(**payload.model_dump())
     db.add(bin_obj)
     await db.commit()
@@ -106,6 +113,7 @@ async def update_fill_level(
 @router.post("/bins/{bin_id}/collect", status_code=201)
 async def record_collection(
     bin_id: UUID,
+    payload: Optional[CollectionNotesPayload] = None,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_officer),
 ):
@@ -121,6 +129,7 @@ async def record_collection(
         fill_level_before=fill_before,
         collected_liters=bin_obj.capacity_liters * fill_before / 100,
         collector_id=current_user.id,
+        notes=payload.notes if payload else None,
     )
     bin_obj.fill_level_percent = 0.0
     bin_obj.requires_collection = False
