@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import math
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -46,7 +46,7 @@ class PredictionService:
         weather_condition: str = "sunny",
     ) -> List[Dict[str, Any]]:
         """Forecast traffic congestion score (0-100) and vehicle speed."""
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc)
         forecasts = []
         weather_penalty = {"rainy": 12.0, "foggy": 15.0, "snow": 25.0}.get(weather_condition.lower(), 0.0)
 
@@ -197,7 +197,7 @@ class PredictionService:
         include_peak_info: bool = True,
     ) -> Dict[str, Any]:
         """Forecast energy load (kWh) for future hours."""
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc)
         hourly_preds = []
         total_kwh = 0.0
 
