@@ -8,7 +8,7 @@ import hmac
 from fastapi import Depends, FastAPI, Header, HTTPException, BackgroundTasks, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from typing import List, Optional, Dict, Any
 import os
 import logging
@@ -88,6 +88,12 @@ class AnomalyDetectionRequest(BaseModel):
     meter_type: str = Field(..., description="water|energy")
     readings: List[float] = Field(..., min_length=10, description="Recent sensor readings")
     timestamps: Optional[List[str]] = None
+
+    @model_validator(mode="after")
+    def validate_timestamps_length(self) -> "AnomalyDetectionRequest":
+        if self.timestamps is not None and len(self.timestamps) != len(self.readings):
+            raise ValueError("timestamps length must match readings length")
+        return self
 
 class AnomalyDetectionResponse(BaseModel):
     meter_id: str
