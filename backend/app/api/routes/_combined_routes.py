@@ -254,6 +254,50 @@ async def list_disruptions(db: AsyncSession = Depends(get_db), _=Depends(get_cur
     ]
 
 
+class ServiceDisruptionCreate(BaseModel):
+    route_id: UUID
+    title: str = Field(..., min_length=3, max_length=300)
+    description: str = Field(..., min_length=5)
+    disruption_type: str = "delay"
+    start_time: Optional[datetime] = None
+
+
+@transport_router.post("/disruptions", status_code=201)
+async def create_disruption(
+    payload: ServiceDisruptionCreate,
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_officer),
+):
+    """Report a transit service disruption on a route."""
+    disruption = ServiceDisruption(
+        route_id=payload.route_id,
+        title=payload.title,
+        description=payload.description,
+        disruption_type=payload.disruption_type,
+        start_time=payload.start_time or datetime.now(timezone.utc),
+    )
+    db.add(disruption)
+    await db.commit()
+    return {"id": str(disruption.id), "title": disruption.title, "is_resolved": disruption.is_resolved}
+
+
+@transport_router.patch("/disruptions/{disruption_id}/resolve")
+async def resolve_disruption(
+    disruption_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_officer),
+):
+    """Mark a transit service disruption as resolved."""
+    result = await db.execute(select(ServiceDisruption).where(ServiceDisruption.id == disruption_id))
+    disruption = result.scalar_one_or_none()
+    if not disruption:
+        raise HTTPException(status_code=404, detail="Disruption not found")
+    disruption.is_resolved = True
+    disruption.end_time = datetime.now(timezone.utc)
+    await db.commit()
+    return {"id": str(disruption.id), "is_resolved": True}
+
+
 # ─── INCIDENTS ────────────────────────────────────────────────────────────────
 
 incidents_router = APIRouter()
