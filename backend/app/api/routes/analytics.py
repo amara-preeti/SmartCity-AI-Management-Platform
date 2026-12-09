@@ -15,8 +15,10 @@ from app.models.infrastructure import Incident, WaterReading, EnergyReading, Air
 from app.models.waste import WasteBin
 from app.models.traffic import TrafficObservation
 from app.models.user import User
+from app.utils.cache import TTLCache
 
 router = APIRouter()
+_dashboard_cache = TTLCache(default_ttl_seconds=30.0)
 
 
 @router.get("/dashboard")
@@ -25,6 +27,9 @@ async def get_dashboard_stats(
     current_user: User = Depends(get_current_user),
 ):
     """Return KPI stats for the main dashboard."""
+    cached = _dashboard_cache.get("dashboard_stats")
+    if cached is not None:
+        return cached
     # Aggregate platform-wide metrics
 
     # Complaints summary
@@ -79,7 +84,7 @@ async def get_dashboard_stats(
         {"status": row[0], "count": row[1]} for row in status_result.all()
     ]
 
-    return {
+    payload = {
         "complaints": {
             "total": total_complaints,
             "open": open_complaints,
@@ -94,6 +99,8 @@ async def get_dashboard_stats(
             "complaints_by_status": complaints_by_status,
         },
     }
+    _dashboard_cache.set("dashboard_stats", payload)
+    return payload
 
 
 @router.get("/complaints/trend")
