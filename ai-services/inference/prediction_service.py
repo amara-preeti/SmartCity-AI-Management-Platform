@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional
 from models.traffic_forecaster import TrafficForecaster, WEATHER_MAP
 from models.anomaly_detector import AnomalyDetector
 from models.complaint_classifier import ComplaintClassifier
+from models.energy_forecaster import EnergyForecaster
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +22,7 @@ class PredictionService:
         self._traffic_model: Optional[TrafficForecaster] = None
         self._anomaly_models: Dict[str, AnomalyDetector] = {}
         self._complaint_classifier: Optional[ComplaintClassifier] = None
+        self._energy_forecaster: Optional[EnergyForecaster] = None
         self.initialized = False
 
     def initialize(self):
@@ -37,6 +39,8 @@ class PredictionService:
         self._traffic_model.train()
         self._complaint_classifier = ComplaintClassifier()
         self._complaint_classifier.train()
+        self._energy_forecaster = EnergyForecaster(random_state=42)
+        self._energy_forecaster.train()
         for m_type in ("water", "energy"):
             detector = AnomalyDetector(meter_type=m_type, random_state=42)
             detector.train(n_days=14)
@@ -217,24 +221,14 @@ class PredictionService:
         include_peak_info: bool = True,
     ) -> Dict[str, Any]:
         """Forecast energy load (kWh) for future hours."""
+        if self._energy_forecaster is None:
+            self.initialize()
         now = datetime.now(timezone.utc)
-        hourly_preds = []
-        total_kwh = 0.0
-
-        for h in range(1, horizon_hours + 1):
-            future = now + timedelta(hours=h)
-            hour = future.hour
-            is_peak = (18 <= hour <= 22) or (9 <= hour <= 12)
-            base_kwh = 220.0 if is_peak else 110.0
-            kwh = round(base_kwh + random.uniform(-15.0, 20.0), 2)
-            total_kwh += kwh
-
-            hourly_preds.append({
-                "timestamp": future.isoformat(),
-                "hour": h,
-                "predicted_kwh": kwh,
-                "is_peak_hour": is_peak if include_peak_info else None,
-            })
+        hourly_preds = self._energy_forecaster.forecast(now=now, horizon_hours=horizon_hours)
+        if not include_peak_info:
+            for p in hourly_preds:
+                p["is_peak_hour"] = None
+        total_kwh = sum(float(p["predicted_kwh"]) for p in hourly_preds)
 
         return {
             "meter_id": meter_id,
