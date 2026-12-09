@@ -13,6 +13,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user, require_admin
 from app.core.security import get_password_hash
 from app.models.user import User, Department
+from app.services.audit_service import record_audit_event
 from app.utils.sql import escape_like
 
 router = APIRouter()
@@ -105,6 +106,17 @@ async def update_user(
     data = payload.model_dump(exclude_none=True)
     for field, value in data.items():
         setattr(user, field, value)
+    serializable_changes = {
+        k: str(v) if isinstance(v, UUID) else v for k, v in data.items()
+    }
+    record_audit_event(
+        db=db,
+        action="UPDATE_USER",
+        resource="user",
+        user_id=_admin.id,
+        resource_id=str(user.id),
+        changes=serializable_changes,
+    )
     await db.commit()
     await db.refresh(user)
     return _serialize_user(user)
