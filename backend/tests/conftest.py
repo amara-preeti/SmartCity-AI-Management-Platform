@@ -11,6 +11,8 @@ from unittest.mock import MagicMock, AsyncMock
 os.environ["APP_ENV"] = "testing"
 os.environ["SECRET_KEY"] = "test-secret-key-for-testing-purposes-only-32chars"
 os.environ["JWT_SECRET_KEY"] = "test-jwt-secret-key-for-testing-purposes-32chars"
+os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
+os.environ.setdefault("DEBUG", "false")
 
 from httpx import AsyncClient, ASGITransport
 from app.main import app
