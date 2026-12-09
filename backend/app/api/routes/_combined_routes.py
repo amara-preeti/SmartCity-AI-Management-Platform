@@ -188,6 +188,34 @@ async def list_air_quality(
     }
 
 
+class AirQualityReadingCreate(BaseModel):
+    sensor_id: UUID
+    aqi: float = Field(..., ge=0, le=500)
+    pm25: Optional[float] = Field(None, ge=0)
+    pm10: Optional[float] = Field(None, ge=0)
+    co2_ppm: Optional[float] = Field(None, ge=0)
+    no2_ppb: Optional[float] = Field(None, ge=0)
+    temperature_c: Optional[float] = None
+    humidity_pct: Optional[float] = Field(None, ge=0, le=100)
+    recorded_at: Optional[datetime] = None
+
+
+@environment_router.post("/readings", status_code=201)
+async def create_air_quality_reading(
+    payload: AirQualityReadingCreate,
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_officer),
+):
+    """Ingest a validated air quality observation."""
+    reading = AirQualityReading(
+        **payload.model_dump(exclude_none=True),
+        recorded_at=payload.recorded_at or datetime.now(timezone.utc),
+    )
+    db.add(reading)
+    await db.commit()
+    return {"message": "Air quality reading recorded", "id": str(reading.id), "aqi": reading.aqi}
+
+
 # ─── TRANSPORT ────────────────────────────────────────────────────────────────
 
 transport_router = APIRouter()
