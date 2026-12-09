@@ -6,6 +6,7 @@ import math
 import random
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
+from models.traffic_forecaster import TrafficForecaster, WEATHER_MAP
 
 logger = logging.getLogger(__name__)
 
@@ -15,6 +16,7 @@ class PredictionService:
 
     def __init__(self):
         self._models = {}
+        self._traffic_model: Optional[TrafficForecaster] = None
         self.initialized = False
 
     def initialize(self):
@@ -27,6 +29,8 @@ class PredictionService:
             "waste_route": "GeneticVRP-Optimizer v1.0",
             "energy_forecast": "GradientBoosting-Energy v1.0",
         }
+        self._traffic_model = TrafficForecaster(n_estimators=40, max_depth=8, random_state=42)
+        self._traffic_model.train()
         self.initialized = True
         logger.info("PredictionService initialized with models: %s", list(self._models.keys()))
 
@@ -46,33 +50,26 @@ class PredictionService:
         weather_condition: str = "sunny",
     ) -> List[Dict[str, Any]]:
         """Forecast traffic congestion score (0-100) and vehicle speed."""
+        if self._traffic_model is None:
+            self.initialize()
         now = datetime.now(timezone.utc)
+        weather_code = WEATHER_MAP.get(weather_condition.lower(), 0)
         forecasts = []
-        weather_penalty = {"rainy": 12.0, "foggy": 15.0, "snow": 25.0}.get(weather_condition.lower(), 0.0)
 
         for h in range(1, hours_ahead + 1):
             future_time = now + timedelta(hours=h)
-            hour_of_day = future_time.hour
-            is_weekend = future_time.weekday() >= 5
-
-            # Diurnal traffic curve (rush hours: 8-10 AM, 5-8 PM)
-            if not is_weekend and (8 <= hour_of_day <= 10 or 17 <= hour_of_day <= 19):
-                base_congestion = 70.0 + random.uniform(-5.0, 10.0)
-            elif 11 <= hour_of_day <= 16:
-                base_congestion = 45.0 + random.uniform(-5.0, 5.0)
-            elif 23 <= hour_of_day or hour_of_day <= 5:
-                base_congestion = 15.0 + random.uniform(-3.0, 5.0)
-            else:
-                base_congestion = 35.0 + random.uniform(-5.0, 5.0)
-
-            score = min(100.0, max(5.0, round(base_congestion + weather_penalty, 1)))
-            speed = max(10.0, round(60.0 - (score * 0.45) + random.uniform(-2, 2), 1))
+            score = self._traffic_model.predict_single(
+                hour=future_time.hour,
+                day_of_week=future_time.weekday(),
+                weather_code=weather_code,
+                month=future_time.month,
+            )
+            speed = max(10.0, round(62.0 - (score * 0.45), 1))
             status = "heavy" if score > 70 else "moderate" if score > 40 else "light"
-
             forecasts.append({
                 "timestamp": future_time.isoformat(),
                 "hour": h,
-                "congestion_score": score,
+                "congestion_score": round(score, 1),
                 "predicted_speed_kmh": speed,
                 "congestion_status": status,
                 "confidence_score": 0.92,
