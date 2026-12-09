@@ -76,7 +76,7 @@ class TrafficForecastResponse(BaseModel):
 class AnomalyDetectionRequest(BaseModel):
     meter_id: str
     meter_type: str = Field(..., description="water|energy")
-    readings: List[float] = Field(..., min_items=10, description="Recent sensor readings")
+    readings: List[float] = Field(..., min_length=10, description="Recent sensor readings")
     timestamps: Optional[List[str]] = None
 
 class AnomalyDetectionResponse(BaseModel):
@@ -89,11 +89,16 @@ class ComplaintClassificationRequest(BaseModel):
     complaint_text: str = Field(..., min_length=5, max_length=2000)
     complaint_id: Optional[str] = None
 
+class CategoryConfidence(BaseModel):
+    category: str
+    confidence: float
+
+
 class ComplaintClassificationResponse(BaseModel):
     complaint_id: Optional[str]
     category: str
     confidence: float
-    top_categories: List[Dict[str, float]]
+    top_categories: List[CategoryConfidence]
 
 class WasteBin(BaseModel):
     bin_id: str
