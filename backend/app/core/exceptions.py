@@ -67,6 +67,6 @@ async def validation_exception_handler(
         field = ".".join(str(loc) for loc in error["loc"] if loc != "body")
         errors.append({"field": field, "message": error["msg"]})
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=422,
         content={"detail": "Validation failed", "code": "VALIDATION_ERROR", "errors": errors},
     )
