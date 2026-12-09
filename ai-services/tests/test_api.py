@@ -46,6 +46,25 @@ def test_classify_complaint_endpoint():
     data = res.json()
     assert data["category"] == "water_supply"
     assert data["confidence"] > 0.5
+    assert isinstance(data["top_categories"], list)
+    assert len(data["top_categories"]) > 0
+    assert "category" in data["top_categories"][0]
+    assert "confidence" in data["top_categories"][0]
+
+
+def test_classify_complaint_batch_and_anomaly_min_length():
+    res_batch = client.post(
+        "/predict/classify-complaint/batch",
+        json=["Broken street light", "Garbage bin overflowing"],
+    )
+    assert res_batch.status_code == 200
+    assert len(res_batch.json()) == 2
+
+    res_short = client.post(
+        "/predict/anomalies",
+        json={"meter_id": "m1", "meter_type": "water", "readings": [1.0, 2.0]},
+    )
+    assert res_short.status_code == 422
 
 
 def test_dashboard_summary_endpoint():
