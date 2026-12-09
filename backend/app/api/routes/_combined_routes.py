@@ -5,7 +5,11 @@ from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID
 
+import csv
+import io
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import StreamingResponse
+from app.models.complaint import Complaint
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -525,3 +529,30 @@ async def get_report_summary(
             "bins_needing_collection": urgent_bins,
         }
     raise HTTPException(status_code=400, detail=f"Unsupported report_type: {report_type}")
+
+
+@reports_router.get("/export")
+async def export_report_csv(
+    report_type: str = Query("complaints"),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Export summary metrics as a downloadable CSV file."""
+    summary = await get_report_summary(report_type=report_type, db=db, _=current_user)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["section", "key", "value"])
+    for key, val in summary.items():
+        if key == "report_type":
+            continue
+        if isinstance(val, dict):
+            for sub_k, sub_v in val.items():
+                writer.writerow([key, sub_k, sub_v])
+        else:
+            writer.writerow(["summary", key, val])
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename={report_type}_report.csv"},
+    )
