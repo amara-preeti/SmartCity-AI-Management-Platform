@@ -5,7 +5,7 @@ from typing import Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -17,12 +17,22 @@ from app.models.user import User, Department
 router = APIRouter()
 
 
+ALLOWED_USER_ROLES = {"citizen", "officer", "admin", "super_admin", "emergency"}
+
+
 class UserUpdateAdmin(BaseModel):
     full_name: Optional[str] = None
     role: Optional[str] = None
     is_active: Optional[bool] = None
-    department_id: Optional[str] = None
+    department_id: Optional[UUID] = None
     phone: Optional[str] = None
+
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, value: Optional[str]) -> Optional[str]:
+        if value is not None and value not in ALLOWED_USER_ROLES:
+            raise ValueError(f"role must be one of {sorted(ALLOWED_USER_ROLES)}")
+        return value
 
 
 def _serialize_user(u: User) -> dict:
