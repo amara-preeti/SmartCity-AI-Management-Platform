@@ -325,14 +325,27 @@ async def add_incident_update(
     if not incident:
         raise HTTPException(status_code=404, detail="Incident not found")
 
+    if payload.status_changed_to:
+        if current_user.role not in {"officer", "emergency", "admin", "super_admin"}:
+            raise HTTPException(
+                status_code=403,
+                detail="Only authorized responders or admins can change incident status",
+            )
+        allowed_incident_statuses = {
+            "reported", "acknowledged", "responding", "contained", "resolved", "closed"
+        }
+        if payload.status_changed_to not in allowed_incident_statuses:
+            raise HTTPException(status_code=422, detail="Invalid incident status")
+        incident.status = payload.status_changed_to
+        if payload.status_changed_to in {"resolved", "closed"} and incident.resolved_at is None:
+            incident.resolved_at = datetime.now(timezone.utc)
+
     update = IncidentUpdate(
         incident_id=incident_id,
         user_id=current_user.id,
         content=payload.content,
         status_changed_to=payload.status_changed_to,
     )
-    if payload.status_changed_to:
-        incident.status = payload.status_changed_to
     db.add(update)
     await db.commit()
     return {"message": "Update added"}
