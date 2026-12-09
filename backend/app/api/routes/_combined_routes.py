@@ -314,6 +314,68 @@ async def get_incident(incident_id: UUID, db: AsyncSession = Depends(get_db), _=
     }
 
 
+@incidents_router.patch("/{incident_id}")
+async def update_incident(
+    incident_id: UUID,
+    payload: IncidentUpdatePayload,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_officer),
+):
+    """Update incident status or severity (officer/admin/emergency)."""
+    result = await db.execute(select(Incident).where(Incident.id == incident_id))
+    incident = result.scalar_one_or_none()
+    if not incident:
+        raise HTTPException(status_code=404, detail="Incident not found")
+
+    if payload.status is not None:
+        allowed_statuses = {"reported", "acknowledged", "responding", "contained", "resolved", "closed"}
+        if payload.status not in allowed_statuses:
+            raise HTTPException(status_code=422, detail="Invalid incident status")
+        incident.status = payload.status
+        if payload.status in {"resolved", "closed"} and incident.resolved_at is None:
+            incident.resolved_at = datetime.now(timezone.utc)
+    if payload.severity is not None:
+        allowed_severities = {"low", "medium", "high", "critical"}
+        if payload.severity not in allowed_severities:
+            raise HTTPException(status_code=422, detail="Invalid incident severity")
+        incident.severity = payload.severity
+
+    await db.commit()
+    return {
+        "id": str(incident.id),
+        "status": incident.status,
+        "severity": incident.severity,
+        "resolved_at": incident.resolved_at.isoformat() if incident.resolved_at else None,
+    }
+
+
+@incidents_router.get("/{incident_id}/updates")
+async def list_incident_updates(
+    incident_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    _=Depends(get_current_user),
+):
+    """List chronological timeline updates for an incident."""
+    updates = (
+        await db.execute(
+            select(IncidentUpdate)
+            .where(IncidentUpdate.incident_id == incident_id)
+            .order_by(IncidentUpdate.created_at.asc())
+        )
+    ).scalars().all()
+    return [
+        {
+            "id": str(u.id),
+            "incident_id": str(u.incident_id),
+            "user_id": str(u.user_id),
+            "content": u.content,
+            "status_changed_to": u.status_changed_to,
+            "created_at": u.created_at.isoformat() if u.created_at else None,
+        }
+        for u in updates
+    ]
+
+
 @incidents_router.post("/{incident_id}/updates", status_code=201)
 async def add_incident_update(
     incident_id: UUID,
