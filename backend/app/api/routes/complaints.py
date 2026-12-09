@@ -1,7 +1,7 @@
 """Complaint management routes — full CRUD + comments + status updates."""
 from __future__ import annotations
 
-import random
+import secrets
 import string
 from typing import List, Optional
 from uuid import UUID
@@ -54,8 +54,9 @@ class RatingCreate(BaseModel):
 
 
 def _generate_reference() -> str:
-    """Generate a unique complaint reference number like CMP-2024-XXXXX."""
-    suffix = "".join(random.choices(string.ascii_uppercase + string.digits, k=5))
+    """Generate a cryptographically random complaint reference number."""
+    alphabet = string.ascii_uppercase + string.digits
+    suffix = "".join(secrets.choice(alphabet) for _ in range(8))
     import datetime
     return f"CMP-{datetime.date.today().year}-{suffix}"
 

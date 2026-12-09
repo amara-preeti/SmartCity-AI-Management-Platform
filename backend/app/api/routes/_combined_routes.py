@@ -248,8 +248,9 @@ class IncidentUpdateCreate(BaseModel):
 
 
 def _incident_ref() -> str:
-    import random, string, datetime
-    return f"INC-{datetime.date.today().year}-{''.join(random.choices(string.digits, k=5))}"
+    import secrets, string, datetime
+    alphabet = string.ascii_uppercase + string.digits
+    return f"INC-{datetime.date.today().year}-{''.join(secrets.choice(alphabet) for _ in range(8))}"
 
 
 @incidents_router.get("")
