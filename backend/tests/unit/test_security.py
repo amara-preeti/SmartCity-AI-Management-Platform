@@ -18,6 +18,7 @@ def test_password_hashing():
     assert hashed != raw_password
     assert verify_password(raw_password, hashed) is True
     assert verify_password("WrongPassword@123", hashed) is False
+    assert verify_password("WrongPassword@123", "not-a-valid-hash") is False
 
 
 def test_access_token_creation_and_verification():
