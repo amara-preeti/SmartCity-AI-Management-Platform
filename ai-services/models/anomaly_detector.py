@@ -308,12 +308,12 @@ class AnomalyDetector:
 
         results: List[AnomalyResult] = []
         for i, (reading, score, label) in enumerate(zip(readings, scores, labels)):
-            is_anomaly = label == -1
+            is_anomaly = bool(label == -1)
             ts = timestamps[i] if timestamps and i < len(timestamps) else None
             results.append(AnomalyResult(
                 index=i,
                 timestamp=ts,
-                value=reading,
+                value=float(reading),
                 anomaly_score=float(score),
                 is_anomaly=is_anomaly,
                 severity="normal" if not is_anomaly else self._score_severity(float(score)),

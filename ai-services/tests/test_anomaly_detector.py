@@ -27,7 +27,7 @@ def test_mismatched_timestamps_raises_value_error():
 def test_train_and_detect_spike_anomaly():
     detector = AnomalyDetector(meter_type="water", random_state=42)
     summary = detector.train(n_days=7)
-    assert summary["samples"] == 7 * 24
+    assert summary["n_samples"] == 7 * 24
 
     readings = [80.0] * 12 + [950.0] + [82.0] * 5
     results = detector.detect(readings)
