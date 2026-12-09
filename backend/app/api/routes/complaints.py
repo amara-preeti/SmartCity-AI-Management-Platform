@@ -17,6 +17,7 @@ from app.core.deps import get_current_user, require_officer
 from app.models.complaint import Complaint, ComplaintComment
 from app.models.user import User
 from app.services.ai_client import AIClient
+from app.services.notification_service import notify_user
 from app.utils.sql import escape_like
 
 router = APIRouter()
@@ -249,8 +250,20 @@ async def update_complaint(
                     detail=f"Cannot transition complaint from '{complaint.status}' to '{new_status}'",
                 )
 
+    old_status = complaint.status
     for field, value in update_data.items():
         setattr(complaint, field, value)
+
+    if "status" in update_data and update_data["status"] != old_status:
+        notify_user(
+            db=db,
+            user_id=complaint.citizen_id,
+            title=f"Complaint {complaint.reference_number} updated",
+            message=f"Status changed from {old_status} to {complaint.status}.",
+            notification_type="status_update",
+            related_resource="complaint",
+            related_resource_id=str(complaint.id),
+        )
 
     await db.commit()
     await db.refresh(complaint)
