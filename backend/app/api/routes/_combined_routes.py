@@ -51,6 +51,7 @@ async def list_water_meters(db: AsyncSession = Depends(get_db), _=Depends(get_cu
 @water_router.get("/readings")
 async def list_water_readings(
     meter_id: Optional[UUID] = None,
+    is_anomaly: Optional[bool] = None,
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=200),
     db: AsyncSession = Depends(get_db),
@@ -59,6 +60,8 @@ async def list_water_readings(
     query = select(WaterReading).order_by(WaterReading.recorded_at.desc())
     if meter_id:
         query = query.where(WaterReading.meter_id == meter_id)
+    if is_anomaly is not None:
+        query = query.where(WaterReading.is_anomaly == is_anomaly)
     total = (await db.execute(select(func.count()).select_from(query.subquery()))).scalar_one()
     readings = (await db.execute(query.offset((page - 1) * page_size).limit(page_size))).scalars().all()
     return {
@@ -113,6 +116,7 @@ async def list_energy_meters(db: AsyncSession = Depends(get_db), _=Depends(get_c
 @energy_router.get("/readings")
 async def list_energy_readings(
     meter_id: Optional[UUID] = None,
+    is_anomaly: Optional[bool] = None,
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=200),
     db: AsyncSession = Depends(get_db),
@@ -121,6 +125,8 @@ async def list_energy_readings(
     query = select(EnergyReading).order_by(EnergyReading.recorded_at.desc())
     if meter_id:
         query = query.where(EnergyReading.meter_id == meter_id)
+    if is_anomaly is not None:
+        query = query.where(EnergyReading.is_anomaly == is_anomaly)
     total = (await db.execute(select(func.count()).select_from(query.subquery()))).scalar_one()
     readings = (await db.execute(query.offset((page - 1) * page_size).limit(page_size))).scalars().all()
     return {
