@@ -125,6 +125,23 @@ async def create_traffic_incident(
     return {"id": str(incident.id), "location_name": incident.location_name}
 
 
+@router.patch("/incidents/{incident_id}/resolve")
+async def resolve_traffic_incident(
+    incident_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_officer),
+):
+    """Mark a traffic incident as resolved and stamp resolved_at."""
+    result = await db.execute(select(TrafficIncident).where(TrafficIncident.id == incident_id))
+    incident = result.scalar_one_or_none()
+    if not incident:
+        raise HTTPException(status_code=404, detail="Traffic incident not found")
+    incident.is_resolved = True
+    incident.resolved_at = datetime.now(timezone.utc)
+    await db.commit()
+    return {"id": str(incident.id), "is_resolved": True, "resolved_at": incident.resolved_at.isoformat()}
+
+
 @router.get("/alerts")
 async def list_traffic_alerts(db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
     alerts = (await db.execute(
