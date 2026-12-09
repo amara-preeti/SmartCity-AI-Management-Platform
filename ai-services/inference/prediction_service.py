@@ -151,6 +151,15 @@ class PredictionService:
             "top_categories": top_cats,
         }
 
+    @staticmethod
+    def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        r_earth_km = 6371.0
+        phi1, phi2 = math.radians(lat1), math.radians(lat2)
+        d_phi = math.radians(lat2 - lat1)
+        d_lambda = math.radians(lon2 - lon1)
+        a = math.sin(d_phi / 2.0) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2.0) ** 2
+        return 2.0 * r_earth_km * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
+
     def optimize_waste_route(
         self,
         bins: List[Dict[str, Any]],
@@ -158,28 +167,58 @@ class PredictionService:
         depot_lon: float,
         num_vehicles: int = 2,
     ) -> Dict[str, Any]:
-        """Vehicle routing optimisation for waste bins based on nearest-neighbor + fill urgency."""
-        # Prioritize bins with fill_level_pct >= 60%
+        """Vehicle routing optimisation using Haversine nearest-neighbor clustering."""
         urgent_bins = [b for b in bins if b.get("fill_level_pct", b.get("fill_level", 0)) >= 60]
         if not urgent_bins:
-            urgent_bins = bins
+            urgent_bins = list(bins)
 
-        routes = [[] for _ in range(max(1, num_vehicles))]
-        for i, b in enumerate(urgent_bins):
-            v_idx = i % max(1, num_vehicles)
-            routes[v_idx].append(b.get("bin_id", f"BIN-{i}"))
+        n_veh = max(1, num_vehicles)
+        remaining = list(urgent_bins)
+        vehicle_states = [
+            {"lat": depot_lat, "lon": depot_lon, "bins": [], "dist_km": 0.0}
+            for _ in range(n_veh)
+        ]
 
-        total_distance = round(len(urgent_bins) * 2.8, 1)
-        est_hours = round(total_distance / 25.0 + (len(urgent_bins) * 0.1), 1)
+        while remaining:
+            v_state = min(vehicle_states, key=lambda v: v["dist_km"])
+            nearest_idx = min(
+                range(len(remaining)),
+                key=lambda idx: self._haversine_km(
+                    v_state["lat"],
+                    v_state["lon"],
+                    remaining[idx].get("latitude", depot_lat),
+                    remaining[idx].get("longitude", depot_lon),
+                ),
+            )
+            chosen = remaining.pop(nearest_idx)
+            leg_km = self._haversine_km(
+                v_state["lat"],
+                v_state["lon"],
+                chosen.get("latitude", depot_lat),
+                chosen.get("longitude", depot_lon),
+            )
+            v_state["dist_km"] += leg_km
+            v_state["lat"] = chosen.get("latitude", depot_lat)
+            v_state["lon"] = chosen.get("longitude", depot_lon)
+            v_state["bins"].append(chosen.get("bin_id", f"BIN-{len(v_state['bins']) + 1}"))
+
+        for v_state in vehicle_states:
+            if v_state["bins"]:
+                v_state["dist_km"] += self._haversine_km(
+                    v_state["lat"], v_state["lon"], depot_lat, depot_lon
+                )
+
+        total_distance = round(sum(v["dist_km"] for v in vehicle_states), 2)
+        est_hours = round(total_distance / 25.0 + (len(urgent_bins) * 0.08), 2)
 
         vehicle_routes = [
             {
-                "vehicle_id": f"VEH-{idx+1:02d}",
-                "assigned_bins": r,
-                "stop_count": len(r),
-                "estimated_distance_km": round(len(r) * 2.8, 1),
+                "vehicle_id": f"VEH-{idx + 1:02d}",
+                "assigned_bins": v["bins"],
+                "stop_count": len(v["bins"]),
+                "estimated_distance_km": round(v["dist_km"], 2),
             }
-            for idx, r in enumerate(routes)
+            for idx, v in enumerate(vehicle_states)
         ]
 
         return {
