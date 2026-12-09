@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from models.traffic_forecaster import TrafficForecaster, WEATHER_MAP
 from models.anomaly_detector import AnomalyDetector
+from models.complaint_classifier import ComplaintClassifier
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +20,7 @@ class PredictionService:
         self._models = {}
         self._traffic_model: Optional[TrafficForecaster] = None
         self._anomaly_models: Dict[str, AnomalyDetector] = {}
+        self._complaint_classifier: Optional[ComplaintClassifier] = None
         self.initialized = False
 
     def initialize(self):
@@ -33,6 +35,8 @@ class PredictionService:
         }
         self._traffic_model = TrafficForecaster(n_estimators=40, max_depth=8, random_state=42)
         self._traffic_model.train()
+        self._complaint_classifier = ComplaintClassifier()
+        self._complaint_classifier.train()
         for m_type in ("water", "energy"):
             detector = AnomalyDetector(meter_type=m_type, random_state=42)
             detector.train(n_days=14)
@@ -121,38 +125,10 @@ class PredictionService:
         }
 
     def classify_complaint(self, text: str) -> Dict[str, Any]:
-        """Categorize citizen complaint text with keyword-weighted heuristic."""
-        text_lower = text.lower()
-        categories = {
-            "water_supply": ["water", "leak", "pipe", "drain", "pressure", "tap", "flood", "sewage"],
-            "electricity": ["power", "light", "street light", "wire", "voltage", "outage", "electricity", "transformer"],
-            "waste_management": ["garbage", "trash", "bin", "waste", "dump", "smell", "clean", "overflow"],
-            "road_infrastructure": ["pothole", "road", "footpath", "signal", "traffic", "divider", "asphalt", "speed breaker"],
-            "environment": ["noise", "air", "pollution", "tree", "smoke", "dust", "chemical"],
-            "public_transport": ["bus", "metro", "station", "stop", "ticket", "delay", "route"],
-        }
-
-        scores = {}
-        for cat, keywords in categories.items():
-            score = sum(2 if kw in text_lower else 0 for kw in keywords)
-            scores[cat] = score
-
-        best_cat = max(scores, key=scores.get)
-        if scores[best_cat] == 0:
-            best_cat = "other"
-            conf = 0.5
-        else:
-            conf = min(0.98, 0.65 + scores[best_cat] * 0.08)
-
-        # Ranked categories
-        sorted_cats = sorted(scores.items(), key=lambda x: -x[1])
-        top_cats = [{"category": c, "confidence": round(min(0.95, 0.4 + s * 0.1), 2)} for c, s in sorted_cats[:3]]
-
-        return {
-            "category": best_cat,
-            "confidence": round(conf, 2),
-            "top_categories": top_cats,
-        }
+        """Categorize citizen complaint text using TF-IDF + LogisticRegression."""
+        if self._complaint_classifier is None:
+            self.initialize()
+        return self._complaint_classifier.predict(text)
 
     @staticmethod
     def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
