@@ -160,7 +160,7 @@ class PredictionService:
     ) -> Dict[str, Any]:
         """Vehicle routing optimisation for waste bins based on nearest-neighbor + fill urgency."""
         # Prioritize bins with fill_level_pct >= 60%
-        urgent_bins = [b for b in bins if b.get("fill_level_pct", 0) >= 60]
+        urgent_bins = [b for b in bins if b.get("fill_level_pct", b.get("fill_level", 0)) >= 60]
         if not urgent_bins:
             urgent_bins = bins
 
@@ -184,8 +184,10 @@ class PredictionService:
 
         return {
             "routes": vehicle_routes,
+            "bins_serviced": len(urgent_bins),
             "total_bins_serviced": len(urgent_bins),
             "total_distance_km": total_distance,
+            "estimated_duration_minutes": round(est_hours * 60.0, 1),
             "estimated_duration_hours": est_hours,
             "fuel_savings_percentage": 18.5,
         }
