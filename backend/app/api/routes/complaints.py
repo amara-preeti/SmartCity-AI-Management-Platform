@@ -211,6 +211,18 @@ async def update_complaint(
         raise HTTPException(status_code=403, detail="Access denied")
 
     update_data = payload.model_dump(exclude_none=True)
+    if current_user.role == "citizen":
+        disallowed = set(update_data.keys()) - {"title", "description"}
+        if disallowed:
+            raise HTTPException(
+                status_code=403,
+                detail="Citizens may only update complaint title or description",
+            )
+
+    allowed_statuses = {"submitted", "acknowledged", "in_progress", "resolved", "closed", "rejected"}
+    if "status" in update_data and update_data["status"] not in allowed_statuses:
+        raise HTTPException(status_code=422, detail="Invalid complaint status")
+
     for field, value in update_data.items():
         setattr(complaint, field, value)
 
