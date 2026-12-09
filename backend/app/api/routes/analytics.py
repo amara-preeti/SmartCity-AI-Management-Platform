@@ -25,8 +25,7 @@ async def get_dashboard_stats(
     current_user: User = Depends(get_current_user),
 ):
     """Return KPI stats for the main dashboard."""
-    now = datetime.now(timezone.utc)
-    thirty_days_ago = now - timedelta(days=30)
+    # Aggregate platform-wide metrics
 
     # Complaints summary
     total_complaints = (await db.execute(select(func.count(Complaint.id)))).scalar_one()
@@ -105,16 +104,29 @@ async def complaint_trend(
 ):
     """Daily complaint submission trend for the past N days."""
     since = datetime.now(timezone.utc) - timedelta(days=days)
+    bind = db.get_bind() if hasattr(db, "get_bind") else None
+    dialect_name = bind.dialect.name if bind is not None else "postgresql"
+    day_expr = (
+        func.strftime("%Y-%m-%d", Complaint.created_at)
+        if dialect_name == "sqlite"
+        else func.date_trunc("day", Complaint.created_at)
+    )
     result = await db.execute(
         select(
-            func.date_trunc("day", Complaint.created_at).label("day"),
+            day_expr.label("day"),
             func.count(Complaint.id).label("count"),
         )
         .where(Complaint.created_at >= since)
         .group_by("day")
         .order_by("day")
     )
-    return [{"date": row.day.date().isoformat(), "count": row.count} for row in result.all()]
+    return [
+        {
+            "date": row.day if isinstance(row.day, str) else row.day.date().isoformat(),
+            "count": row.count,
+        }
+        for row in result.all()
+    ]
 
 
 @router.get("/traffic/summary")
