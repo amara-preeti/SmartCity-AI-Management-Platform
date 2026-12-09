@@ -4,7 +4,8 @@ Provides ML-powered endpoints for traffic forecasting, anomaly detection,
 complaint classification, waste optimization, and energy forecasting.
 """
 
-from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
+import hmac
+from fastapi import Depends, FastAPI, Header, HTTPException, BackgroundTasks, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -45,6 +46,14 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+
+def verify_service_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
+    expected = os.getenv("AI_SERVICE_API_KEY", "").strip()
+    if not expected:
+        return
+    if not x_api_key or not hmac.compare_digest(x_api_key, expected):
+        raise HTTPException(status_code=401, detail="Invalid or missing AI service API key")
+
 
 # Lazy-initialised prediction service (loaded on first request)
 _prediction_service: Optional[PredictionService] = None
@@ -182,7 +191,7 @@ async def list_models():
 # Traffic forecasting
 # ---------------------------------------------------------------------------
 
-@app.post("/predict/traffic", response_model=TrafficForecastResponse, tags=["Traffic"])
+@app.post("/predict/traffic", response_model=TrafficForecastResponse, tags=["Traffic"], dependencies=[Depends(verify_service_api_key)])
 async def predict_traffic(req: TrafficForecastRequest):
     """Predict traffic congestion score for a location over the next N hours."""
     try:
@@ -339,7 +348,7 @@ async def energy_sample():
 # Training endpoints (admin use only in production)
 # ---------------------------------------------------------------------------
 
-@app.post("/admin/retrain/{model_name}", tags=["Admin"])
+@app.post("/admin/retrain/{model_name}", tags=["Admin"], dependencies=[Depends(verify_service_api_key)])
 async def retrain_model(model_name: str, background_tasks: BackgroundTasks):
     """Trigger background retraining of a specific model."""
     valid_models = {"traffic", "anomaly_water", "anomaly_energy", "complaint", "energy"}
