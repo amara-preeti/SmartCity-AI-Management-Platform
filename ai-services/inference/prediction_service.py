@@ -7,6 +7,7 @@ import random
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from models.traffic_forecaster import TrafficForecaster, WEATHER_MAP
+from models.anomaly_detector import AnomalyDetector
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +18,7 @@ class PredictionService:
     def __init__(self):
         self._models = {}
         self._traffic_model: Optional[TrafficForecaster] = None
+        self._anomaly_models: Dict[str, AnomalyDetector] = {}
         self.initialized = False
 
     def initialize(self):
@@ -31,6 +33,10 @@ class PredictionService:
         }
         self._traffic_model = TrafficForecaster(n_estimators=40, max_depth=8, random_state=42)
         self._traffic_model.train()
+        for m_type in ("water", "energy"):
+            detector = AnomalyDetector(meter_type=m_type, random_state=42)
+            detector.train(n_days=14)
+            self._anomaly_models[m_type] = detector
         self.initialized = True
         logger.info("PredictionService initialized with models: %s", list(self._models.keys()))
 
@@ -84,28 +90,28 @@ class PredictionService:
     ) -> Dict[str, Any]:
         """Detect outliers and consumption spikes in meter readings."""
         if not readings:
-            return {"anomalies": [], "anomaly_count": 0}
+            return {"anomalies": [], "anomaly_count": 0, "meter_type": meter_type, "average_value": 0.0}
 
         avg = sum(readings) / len(readings)
-        variance = sum((x - avg) ** 2 for x in readings) / len(readings)
-        std_dev = math.sqrt(variance) if variance > 0 else 1.0
-
-        anomalies = []
-        for i, val in enumerate(readings):
-            z_score = abs(val - avg) / std_dev
-            is_anomaly = z_score > 2.5
-            severity = "critical" if z_score > 3.5 else "warning" if is_anomaly else "normal"
-            ts = timestamps[i] if timestamps and i < len(timestamps) else None
-
-            if is_anomaly:
-                anomalies.append({
-                    "index": i,
-                    "timestamp": ts,
-                    "value": round(val, 2),
-                    "anomaly_score": round(float(z_score), 4),
-                    "is_anomaly": True,
-                    "severity": severity,
-                })
+        detector = self._anomaly_models.get(meter_type)
+        if detector is not None and len(readings) >= 5:
+            detected = detector.detect(readings, timestamps=timestamps)
+            anomalies = [r.to_dict() for r in detected if r.is_anomaly]
+        else:
+            variance = sum((x - avg) ** 2 for x in readings) / len(readings)
+            std_dev = math.sqrt(variance) if variance > 0 else 1.0
+            anomalies = []
+            for i, val in enumerate(readings):
+                z_score = abs(val - avg) / std_dev
+                if z_score > 2.5:
+                    anomalies.append({
+                        "index": i,
+                        "timestamp": timestamps[i] if timestamps and i < len(timestamps) else None,
+                        "value": round(val, 2),
+                        "anomaly_score": round(float(z_score), 4),
+                        "is_anomaly": True,
+                        "severity": "critical" if z_score > 3.5 else "warning",
+                    })
 
         return {
             "anomalies": anomalies,
