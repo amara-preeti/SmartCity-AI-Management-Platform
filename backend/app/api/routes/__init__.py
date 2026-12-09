@@ -1,13 +1,14 @@
 """API router aggregator — collects all route modules."""
 from fastapi import APIRouter
 
-from app.api.routes import auth, users, complaints, traffic, waste, water, energy, environment, transport, incidents, notifications, analytics, reports, health
+from app.api.routes import auth, users, departments, complaints, traffic, waste, water, energy, environment, transport, incidents, notifications, analytics, reports, health
 
 api_router = APIRouter()
 
 api_router.include_router(health.router, prefix="/health", tags=["health"])
 api_router.include_router(auth.router, prefix="/auth", tags=["authentication"])
 api_router.include_router(users.router, prefix="/users", tags=["users"])
+api_router.include_router(departments.router, prefix="/departments", tags=["departments"])
 api_router.include_router(complaints.router, prefix="/complaints", tags=["complaints"])
 api_router.include_router(traffic.router, prefix="/traffic", tags=["traffic"])
 api_router.include_router(waste.router, prefix="/waste", tags=["waste"])
