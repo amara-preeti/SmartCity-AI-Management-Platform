@@ -63,7 +63,16 @@ class PasswordResetRequest(BaseModel):
 
 class PasswordResetConfirm(BaseModel):
     token: str
-    new_password: str = Field(..., min_length=8)
+    new_password: str = Field(..., min_length=8, max_length=100)
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_new_password(cls, v: str) -> str:
+        if not any(c.isupper() for c in v):
+            raise ValueError("Password must contain at least one uppercase letter")
+        if not any(c.isdigit() for c in v):
+            raise ValueError("Password must contain at least one digit")
+        return v
 
 
 class UserResponse(BaseModel):
@@ -200,3 +209,20 @@ async def request_password_reset(payload: PasswordResetRequest, db: AsyncSession
         # In production: send email with token
         # For demo: return token in response (never do this in production!)
     return {"message": "If the email exists, a password reset link has been sent."}
+
+
+@router.post("/reset-password/confirm")
+async def confirm_password_reset(payload: PasswordResetConfirm, db: AsyncSession = Depends(get_db)):
+    """Verify password reset token and update user password."""
+    email = verify_token(payload.token, token_type="password_reset")
+    if not email:
+        raise HTTPException(status_code=400, detail="Invalid or expired password reset token")
+
+    result = await db.execute(select(User).where(User.email == email))
+    user = result.scalar_one_or_none()
+    if not user or not user.is_active:
+        raise HTTPException(status_code=400, detail="Invalid or inactive user account")
+
+    user.hashed_password = get_password_hash(payload.new_password)
+    await db.commit()
+    return {"message": "Password has been reset successfully."}
