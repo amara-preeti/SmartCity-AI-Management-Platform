@@ -132,8 +132,10 @@ class AnomalyDetector:
         return df
 
     @staticmethod
-    def _add_rolling_features(series: pd.Series, windows: List[int] = [3, 6, 24]) -> pd.DataFrame:
+    def _add_rolling_features(series: pd.Series, windows: Optional[List[int]] = None) -> pd.DataFrame:
         """Add rolling mean and std for given window sizes."""
+        if windows is None:
+            windows = [3, 6, 24]
         df = pd.DataFrame({"value": series})
         for w in windows:
             df[f"rolling_mean_{w}"] = series.rolling(w, min_periods=1).mean()
@@ -149,6 +151,10 @@ class AnomalyDetector:
         timestamps: Optional[List[str]] = None,
     ) -> np.ndarray:
         """Combine value readings with time and rolling features."""
+        if timestamps is not None and len(timestamps) != len(readings):
+            raise ValueError(
+                f"timestamps length ({len(timestamps)}) must match readings length ({len(readings)})"
+            )
         series = pd.Series(readings, dtype=float)
         feat_df = self._add_rolling_features(series)
 
@@ -302,12 +308,12 @@ class AnomalyDetector:
 
         results: List[AnomalyResult] = []
         for i, (reading, score, label) in enumerate(zip(readings, scores, labels)):
-            is_anomaly = label == -1
+            is_anomaly = bool(label == -1)
             ts = timestamps[i] if timestamps and i < len(timestamps) else None
             results.append(AnomalyResult(
                 index=i,
                 timestamp=ts,
-                value=reading,
+                value=float(reading),
                 anomaly_score=float(score),
                 is_anomaly=is_anomaly,
                 severity="normal" if not is_anomaly else self._score_severity(float(score)),
