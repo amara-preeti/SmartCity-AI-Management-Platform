@@ -26,6 +26,21 @@ export default function ReportsPage() {
           <button onClick={() => refetch()} disabled={isLoading} className="btn-primary text-sm py-2">
             {isLoading ? 'Generating...' : '📊 Generate Report'}
           </button>
+          <button
+            type="button"
+            onClick={async () => {
+              const blob = await reportService.exportCsv(reportType);
+              const url = URL.createObjectURL(blob);
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = `${reportType}_report.csv`;
+              link.click();
+              URL.revokeObjectURL(url);
+            }}
+            className="btn-secondary text-sm py-2"
+          >
+            Export CSV
+          </button>
         </div>
       </div>
 
