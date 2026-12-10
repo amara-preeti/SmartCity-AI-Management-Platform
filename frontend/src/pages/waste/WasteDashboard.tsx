@@ -4,8 +4,8 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Link } from 'react-router-dom';
 
 export default function WasteDashboard() {
-  const { data: binsData } = useQuery({ queryKey: ['waste-bins'], queryFn: () => wasteService.listBins({ page: 1, page_size: 100 }) });
-  const { data: routes } = useQuery({ queryKey: ['waste-routes'], queryFn: wasteService.listRoutes });
+  const { data: binsData, isLoading: binsLoading, isError: binsError } = useQuery({ queryKey: ['waste-bins'], queryFn: () => wasteService.listBins({ page: 1, page_size: 100 }) });
+  const { data: routes, isError: routesError } = useQuery({ queryKey: ['waste-routes'], queryFn: wasteService.listRoutes });
 
   const bins = binsData?.items || [];
   const needCollection = bins.filter((b: any) => b.fill_level_percent >= 80);
@@ -25,6 +25,13 @@ export default function WasteDashboard() {
         <h1 className="text-2xl font-bold text-slate-800">Waste Management</h1>
         <Link to="/waste/map" className="btn-secondary text-sm">🗺️ Map View</Link>
       </div>
+
+      {(binsError || routesError) && (
+        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-700">
+          Unable to load waste bin telemetry.
+        </div>
+      )}
+      {binsLoading && <p className="text-xs text-slate-400">Loading waste telemetry...</p>}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="card"><p className="text-3xl font-bold text-slate-800">{bins.length}</p><p className="text-sm text-slate-500">Total Bins</p></div>
