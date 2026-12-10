@@ -9,4 +9,13 @@ export const complaintService = {
     api.post(`/complaints/${id}/comments`, { content, is_internal: isInternal }).then(r => r.data),
   rate: (id: string, rating: number, comment?: string) =>
     api.post(`/complaints/${id}/rate`, { rating, rating_comment: comment }).then(r => r.data),
+  listAttachments: (id: string) =>
+    api.get(`/complaints/${id}/attachments`).then(r => r.data),
+  uploadAttachment: (id: string, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return api.post(`/complaints/${id}/attachments`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }).then(r => r.data);
+  },
 };
