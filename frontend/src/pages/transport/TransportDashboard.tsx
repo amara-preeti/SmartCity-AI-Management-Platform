@@ -2,12 +2,17 @@ import { useQuery } from '@tanstack/react-query';
 import { transportService } from '../../services/transportService';
 
 export default function TransportDashboard() {
-  const { data: routes } = useQuery({ queryKey: ['transport-routes'], queryFn: transportService.listRoutes });
-  const { data: disruptions } = useQuery({ queryKey: ['service-disruptions'], queryFn: transportService.listDisruptions });
+  const { data: routes, isError: routesError } = useQuery({ queryKey: ['transport-routes'], queryFn: transportService.listRoutes });
+  const { data: disruptions, isError: disruptionsError } = useQuery({ queryKey: ['service-disruptions'], queryFn: transportService.listDisruptions });
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-800">Public Transportation</h1>
+      {(routesError || disruptionsError) && (
+        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-700">
+          Unable to load public transit status.
+        </div>
+      )}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div className="card"><p className="text-3xl font-bold text-blue-600">{routes?.length || 0}</p><p className="text-sm text-slate-500">Active Routes</p></div>
         <div className="card"><p className="text-3xl font-bold text-red-600">{disruptions?.length || 0}</p><p className="text-sm text-slate-500">Active Disruptions</p></div>
