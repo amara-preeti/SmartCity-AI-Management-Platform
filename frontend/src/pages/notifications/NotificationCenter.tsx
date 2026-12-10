@@ -8,12 +8,19 @@ export default function NotificationCenter() {
 
   const markRead = useMutation({
     mutationFn: notificationService.markRead,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['notifications'] });
+      qc.invalidateQueries({ queryKey: ['notifications-unread-count'] });
+    },
   });
 
   const markAll = useMutation({
     mutationFn: notificationService.markAllRead,
-    onSuccess: () => { toast.success('All marked as read'); qc.invalidateQueries({ queryKey: ['notifications'] }); },
+    onSuccess: () => {
+      toast.success('All marked as read');
+      qc.invalidateQueries({ queryKey: ['notifications'] });
+      qc.invalidateQueries({ queryKey: ['notifications-unread-count'] });
+    },
   });
 
   const typeIcon: Record<string,string> = { info:'ℹ️', warning:'⚠️', success:'✅', error:'❌', alert:'🚨' };
