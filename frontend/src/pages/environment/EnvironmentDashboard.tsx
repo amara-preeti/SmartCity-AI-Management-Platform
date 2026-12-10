@@ -12,8 +12,8 @@ function AQIBadge({ aqi }: { aqi: number }) {
 }
 
 export default function EnvironmentDashboard() {
-  const { data: sensors } = useQuery({ queryKey: ['env-sensors'], queryFn: environmentService.listSensors });
-  const { data: aqData } = useQuery({ queryKey: ['air-quality'], queryFn: () => environmentService.listAirQuality({ page: 1, page_size: 30 }) });
+  const { data: sensors, isError: sensorsError } = useQuery({ queryKey: ['env-sensors'], queryFn: environmentService.listSensors });
+  const { data: aqData, isLoading: aqLoading, isError: aqError } = useQuery({ queryKey: ['air-quality'], queryFn: () => environmentService.listAirQuality({ page: 1, page_size: 30 }) });
 
   const readings = aqData?.items || [];
   const latestAqi = readings[0]?.aqi || 0;
@@ -27,6 +27,12 @@ export default function EnvironmentDashboard() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-800">Environmental Monitoring</h1>
+      {(sensorsError || aqError) && (
+        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-700">
+          Unable to load air quality sensor telemetry.
+        </div>
+      )}
+      {aqLoading && <p className="text-xs text-slate-400">Loading environmental telemetry...</p>}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="card"><p className="text-3xl font-bold text-green-600">{sensors?.length || 0}</p><p className="text-sm text-slate-500">Active Sensors</p></div>
         <div className="card col-span-2">
