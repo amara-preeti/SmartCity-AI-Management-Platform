@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '../store/authStore';
 import toast from 'react-hot-toast';
 
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const BASE_URL = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -71,17 +71,18 @@ api.interceptors.response.use(
       }
 
       try {
-        const response = await axios.post(`${BASE_URL}/auth/token/refresh/`, {
-          refresh: refreshToken,
+        const response = await axios.post(`${BASE_URL}/auth/refresh`, {
+          refresh_token: refreshToken,
         });
 
-        const { access } = response.data;
-        useAuthStore.getState().setTokens(access, refreshToken);
+        const accessToken = response.data.access_token || response.data.access;
+        const nextRefreshToken = response.data.refresh_token || refreshToken;
+        useAuthStore.getState().setTokens(accessToken, nextRefreshToken);
 
-        api.defaults.headers.common['Authorization'] = `Bearer ${access}`;
-        processQueue(null, access);
+        api.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
+        processQueue(null, accessToken);
 
-        originalRequest.headers.Authorization = `Bearer ${access}`;
+        originalRequest.headers.Authorization = `Bearer ${accessToken}`;
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
