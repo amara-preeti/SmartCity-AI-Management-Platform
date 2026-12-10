@@ -85,6 +85,15 @@ export default function ComplaintDetailPage() {
           <div><span className="text-slate-400">Submitted</span><br /><span className="font-medium">{new Date(complaint.created_at).toLocaleDateString()}</span></div>
           {complaint.address && <div className="col-span-2"><span className="text-slate-400">Location</span><br /><span className="font-medium">{complaint.address}</span></div>}
           {complaint.ward && <div><span className="text-slate-400">Ward</span><br /><span className="font-medium">{complaint.ward}</span></div>}
+          {complaint.ai_suggested_category && (
+            <div>
+              <span className="text-slate-400">AI Suggested Category</span><br />
+              <span className="badge bg-indigo-100 text-indigo-700 capitalize">
+                {complaint.ai_suggested_category.replace(/_/g, ' ')}
+                {typeof complaint.ai_confidence === 'number' ? ` (${Math.round(complaint.ai_confidence * 100)}%)` : ''}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="bg-slate-50 rounded-lg p-4">
