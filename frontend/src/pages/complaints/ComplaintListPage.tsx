@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { complaintService } from '../../services/complaintService';
+import { useDebounce } from '../../hooks/useDebounce';
 
 const statusColor: Record<string, string> = {
   submitted: 'bg-blue-100 text-blue-700',
@@ -22,13 +23,14 @@ const priorityColor: Record<string, string> = {
 export default function ComplaintListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebounce(search, 300);
   const status = searchParams.get('status') || '';
   const page = parseInt(searchParams.get('page') || '1');
   const pageSize = 20;
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ['complaints', status, search, page],
-    queryFn: () => complaintService.list({ status: status || undefined, page, page_size: pageSize, search: search || undefined }),
+    queryKey: ['complaints', status, debouncedSearch, page],
+    queryFn: () => complaintService.list({ status: status || undefined, page, page_size: pageSize, search: debouncedSearch || undefined }),
   });
 
   const setPage = (p: number) => {
