@@ -3,8 +3,8 @@ import { energyService } from '../../services/energyService';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 export default function EnergyDashboard() {
-  const { data: meters } = useQuery({ queryKey: ['energy-meters'], queryFn: energyService.listMeters });
-  const { data: readingsData } = useQuery({ queryKey: ['energy-readings'], queryFn: () => energyService.listReadings({ page: 1, page_size: 30 }) });
+  const { data: meters, isError: metersError } = useQuery({ queryKey: ['energy-meters'], queryFn: energyService.listMeters });
+  const { data: readingsData, isError: readingsError } = useQuery({ queryKey: ['energy-readings'], queryFn: () => energyService.listReadings({ page: 1, page_size: 30 }) });
 
   const readings = readingsData?.items || [];
   const anomalies = readings.filter((r: any) => r.is_anomaly);
@@ -20,6 +20,11 @@ export default function EnergyDashboard() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-800">Energy Management</h1>
+      {(metersError || readingsError) && (
+        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-700">
+          Unable to load energy telemetry.
+        </div>
+      )}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="card"><p className="text-3xl font-bold text-yellow-600">{meters?.length || 0}</p><p className="text-sm text-slate-500">Active Meters</p></div>
         <div className="card"><p className="text-3xl font-bold text-slate-800">{totalKwh}</p><p className="text-sm text-slate-500">Total kWh (recent)</p></div>
