@@ -1,3 +1,4 @@
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
@@ -13,7 +14,7 @@ import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 
 // Dashboard Pages
 import CitizenDashboard from './pages/dashboard/CitizenDashboard';
-import AdminDashboard from './pages/dashboard/AdminDashboard';
+const AdminDashboard = lazy(() => import('./pages/dashboard/AdminDashboard'));
 import OfficerDashboard from './pages/dashboard/OfficerDashboard';
 import EmergencyDashboard from './pages/dashboard/EmergencyDashboard';
 
@@ -24,12 +25,12 @@ import ComplaintDetailPage from './pages/complaints/ComplaintDetailPage';
 import ComplaintEditPage from './pages/complaints/ComplaintEditPage';
 
 // Traffic Pages
-import TrafficDashboard from './pages/traffic/TrafficDashboard';
+const TrafficDashboard = lazy(() => import('./pages/traffic/TrafficDashboard'));
 import TrafficIncidents from './pages/traffic/TrafficIncidents';
 
 // Waste Pages
 import WasteDashboard from './pages/waste/WasteDashboard';
-import WasteBinMap from './pages/waste/WasteBinMap';
+const WasteBinMap = lazy(() => import('./pages/waste/WasteBinMap'));
 
 // Water Pages
 import WaterDashboard from './pages/water/WaterDashboard';
@@ -49,14 +50,14 @@ import IncidentCreatePage from './pages/incidents/IncidentCreatePage';
 import IncidentDetailPage from './pages/incidents/IncidentDetailPage';
 
 // Admin Pages
-import UserManagement from './pages/admin/UserManagement';
+const UserManagement = lazy(() => import('./pages/admin/UserManagement'));
 import DepartmentManagement from './pages/admin/DepartmentManagement';
 import SystemSettings from './pages/admin/SystemSettings';
 import AuditLogs from './pages/admin/AuditLogs';
 
 // Other Pages
 import NotificationCenter from './pages/notifications/NotificationCenter';
-import ReportsPage from './pages/reports/ReportsPage';
+const ReportsPage = lazy(() => import('./pages/reports/ReportsPage'));
 import ProfilePage from './pages/profile/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import { UserRole } from './types';
@@ -106,7 +107,8 @@ function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-      <Routes>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600" /></div>}>
+        <Routes>
         {/* Public Auth Routes */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<LoginPage />} />
@@ -234,7 +236,8 @@ function App() {
 
         {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+        </Routes>
+      </Suspense>
       </AuthProvider>
     </ErrorBoundary>
   );
